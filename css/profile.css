@@ -7,7 +7,7 @@ header {
   height: 150px;
   border-radius: 50%;   
   object-fit: cover;   
-  border: 3px solid #333;
+  border: 3px solid #9a9a9a;
 }
 
 
@@ -19,4 +19,151 @@ header {
     display: flex;
     flex-direction: column;
     gap: 12px;
+}
+
+/* -----------------Form---------------------- */
+
+#profileFields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;   /* two columns */
+    gap: 20px 16px;                   /* row gap, column gap */
+    margin-top: 24px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.field.full,
+.button-row.full {
+    grid-column: 1 / -1;              /* spans both columns */
+}
+
+#profileFields label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+}
+
+#profileFields input,
+#profileFields select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px 16px;
+
+    border: 1px solid #d9dedc;
+    border-radius: 10px;
+    background: #ffffff;
+
+    font-family: inherit;
+    font-size: 14px;
+    color: #333;
+}
+
+#profileFields input::placeholder {
+    color: #9aa5a1;
+}
+
+#profileFields input:focus,
+#profileFields select:focus {
+    outline: none;
+    border-color: #56766D;
+    background: #f1f6f4;
+}
+
+/* -----------------Button---------------------- */
+
+.button-row {
+    display: flex;
+    justify-content: center;   
+    gap: 12px;                 
+    margin-top: 24px;
+}
+
+.button-row button {
+    padding: 14px 28px;
+    border: none;
+    border-radius: 30px;       
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#saveProfile {
+    background: #56766D;
+    color: white;
+}
+
+#clearProfile {
+    background: #dce6e6;
+    color: #333;
+}
+
+/* -----------------load profile---------------------- */
+[hidden] {
+    display: none !important;   
+}
+
+#profileView {
+    margin-top: 24px;
+    border: 1px solid #e3e8e6;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.view-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 20px;
+    background: #f1f6f4;
+}
+
+.view-name {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #333;
+}
+
+.view-sub {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: #6b7b76;
+}
+
+#editProfile {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 30px;
+    background: #56766D;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 20px;
+    border-top: 1px solid #eef1f0;
+    font-size: 14px;
+}
+
+.info-row span {
+    color: #8a9792;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+}
+
+.info-row strong {
+    font-weight: 500;
+    color: #333;
+    text-align: right;
 }

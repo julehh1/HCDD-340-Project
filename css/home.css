@@ -207,7 +207,15 @@
     text-decoration: none;
 }
 
+.via-suggestion {
+    margin-top: 0;
+    padding: 24px;
 
+    background: #58796f;
+    color: white;
+
+    border-radius: 22px;
+}
 
 /*MOBILE*/
 
@@ -221,8 +229,8 @@
 @media (min-width: 768px) {
     #homeHeader      {grid-column: 1 / -1;}
     #homeChat        {grid-column: 1 / -1;}
-    #homePick        {grid-column: 1 / 5;}
-    #homeNotice      {grid-column: 5 / -1;}
+    #homePick        {grid-column: 1 / -1;}
+    #homeNotice      {grid-column: 1 / -1;}
     #homeExplore     {grid-column: 1 / -1;}
     #homeEssentials  {grid-column: 1 / -1;}
 }
