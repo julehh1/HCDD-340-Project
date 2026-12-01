@@ -99,12 +99,43 @@
                 <p class="eyebrow">Resources</p>
                 <h2>Travel Essentials</h2>
                 <ul class="tiles">
-                    <li><div class="tile"></div>Navigate</li>
+
+                    <li><div class="tile"> </div>Navigate</li>
                     <li><div class="tile cream"></div>Translate</li>
                     <li><div class="tile pink"></div>Expenses</li>
                     <li><div class="tile lilac"></div>Ask Via</li>
                 </ul>
+                
+<!--TRAVEL ESSENTIALS translation--> 
+                <div id="profileView" hidden>
+                <div class="view-header">
+                <h3>Translate</h3>
+                <label for="selectedLanguage">Detacted Language</label>
+                    <select id="selectedLanguage">
+                        <option>English</option>
+                        <option>Spanish</option>
+                        <option>French</option>
+                        <option>German</option>
+                        <option>Japanese</option>
+                    </select>
+                    <div class="translation-select" id="translationSelect"></div>
+
+                <label for="targetLanguage">Target</label>
+                    <select id="targetLanguage">
+                        <option>English</option>
+                        <option>Spanish</option>
+                        <option>French</option>
+                        <option>German</option>
+                        <option>Japanese</option>
+                    </select>
+
+                    <div class="translation-result" id="translationResult"></div>
+
+                <button id="generateBtn">translate</button>
+                <script src="../js/language_key.js"></script>      <!-- defines API_KEY -->
+                <script src="../js/translate.js"></script>
             </section>
+            
 
 <!--VIA RECOMMENDATION section-->
 
