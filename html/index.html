@@ -6,6 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../css/styles.css" />
     <link rel="stylesheet" href="../css/home.css" />
+    <link rel="stylesheet" href="../css/chat.css" />
+    <script src="../js/chat.js" defer></script>
     <link rel="manifest" href="../pwa-manifest.json" />
     <title>Home</title>
 
@@ -51,14 +53,51 @@
 
 <!--VIA CHAT section-->
 
-            <section id="homeChat">
-                <h2>Via chat</h2>
+            <section id="homeChat" aria-label="Chat preview with Via">
+                <header class="chat-header">
+                    <h2>Via Chat</h2>
+                    <a class="chat-open-full" href="chat.html">Open full chat <span aria-hidden="true">→</span></a>
+                </header>
 
-                <div class="message">Tell me where you want to go, or simply how you want to feel.</div>
-                <div class="user-message">I want to use my 2 weeks PTO somewhere fun with hiking.</div>
-                <div class="message">The Dolomites are perfect for you.</div>
+                <div class="chat-thread" aria-live="polite" aria-label="Conversation messages" tabindex="0">
+                    <div class="chat-date-divider"><span>Today</span></div>
+                    <article class="chat-message assistant">
+                        <img class="chat-avatar" src="../images/app%20logo.png" alt="">
+                        <div class="chat-message-body">
+                            <p class="chat-sender">Via</p>
+                            <div class="message">Tell me where you want to go, or simply how you want to feel.</div>
+                            <time>10:24 AM</time>
+                        </div>
+                    </article>
+                    <article class="chat-message user">
+                        <div class="chat-message-body">
+                            <div class="user-message">I want to use my 2 weeks PTO somewhere fun with hiking.</div>
+                            <time>You · 10:25 AM</time>
+                        </div>
+                    </article>
+                    <article class="chat-message assistant">
+                        <img class="chat-avatar" src="../images/app%20logo.png" alt="">
+                        <div class="chat-message-body">
+                            <p class="chat-sender">Via</p>
+                            <div class="message">The Dolomites are perfect for you.</div>
+                        </div>
+                    </article>
+                </div>
 
-                <input type="text" placeholder="Ask Via to plan anything..."/>
+                <div class="chat-composer">
+                    <div class="chat-prompts" aria-label="Suggested prompts">
+                        <button type="button" data-prompt="Surprise me">Surprise me</button>
+                        <button type="button" data-prompt="Find a trip under $2,000">Under $2,000</button>
+                        <button type="button" data-prompt="Plan a trip under 7 days">Under 7 days</button>
+                        <button type="button" data-prompt="Plan a weekend trip">Weekend trip</button>
+                    </div>
+                    <form class="chat-input-row" id="chatForm">
+                        <button class="chat-attach" type="button" aria-label="Add to your message">+</button>
+                        <input id="chatInput" type="text" aria-label="Message Via" placeholder="Ask Via to plan anything...">
+                        <button class="chat-send" type="submit" aria-label="Send message">→</button>
+                    </form>
+                    <small class="chat-disclaimer">Via can make mistakes. Check important travel details.</small>
+                </div>
             </section>
             
 

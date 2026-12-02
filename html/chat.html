@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="chat-document">
 
 <head>
     <meta charset="UTF-8">
@@ -36,6 +36,10 @@
     <main class="container chat-page">
         <section id="chatConversation" aria-label="Conversation with Via">
             <header class="chat-header">
+                <button class="chat-history-toggle" id="chatHistoryToggle" type="button" aria-controls="chatHistoryLayer" aria-expanded="false" aria-label="Open chat history">
+                    <span class="chat-history-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+                    <span>History</span>
+                </button>
                 <h1>Via Chat</h1>
             </header>
 
@@ -140,6 +144,19 @@
             </section>
         </aside>
     </main>
-</body>
 
+    <div class="chat-history-layer" id="chatHistoryLayer" hidden>
+        <button class="chat-history-backdrop" type="button" data-close-chat-history aria-label="Close chat history"></button>
+        <aside class="chat-history-drawer" role="dialog" aria-modal="true" aria-labelledby="chatHistoryTitle">
+            <header class="chat-history-drawer-header">
+                <h2 id="chatHistoryTitle">Your chats</h2>
+                <button class="chat-history-close" type="button" data-close-chat-history aria-label="Close chat history">×</button>
+            </header>
+            <button class="chat-history-new" id="chatNewChat" type="button"><span aria-hidden="true">+</span> New chat</button>
+            <p class="chat-history-label">Recent conversations</p>
+            <ul class="chat-history-list" id="chatHistoryList" aria-label="Chat history"></ul>
+            <p class="chat-history-status" id="chatHistoryStatus" role="status" aria-live="polite"></p>
+        </aside>
+    </div>
+</body>
 </html>
