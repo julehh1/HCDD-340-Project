@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="stylesheet" href="../css/trips.css">
+    <script src="../js/trip-itinerary.js" defer></script>
     <link rel="manifest" href="../pwa-manifest.json" />
     <title>Trips</title>
 
@@ -71,7 +72,6 @@
 
         <div class="itinerary-header">
             <div>
-                <p class="itinerary-eyebrow">7 DAYS · YOUR TRIP · DOLOMITES</p>
                 <h2>Your trip itinerary</h2>
             </div>
 
@@ -81,20 +81,25 @@
 
 <!-- DAY SELECTOR -->
 
-        <div class="days">
-            <div class="day active">Day 1</div>
-            <div class="day">Day 2</div>
-            <div class="day">Day 3</div>
-            <div class="day">Day 4</div>
-            <div class="day">Day 5</div>
-            <div class="day">Day 6</div>
-            <div class="day">Day 7</div>
+        <div class="days" role="tablist" aria-label="Trip itinerary by day">
+            <button class="day active" id="day1Tab" type="button" role="tab" aria-selected="true" aria-controls="dayItineraryPanel" tabindex="0" data-day="0">Day 1</button>
+            <button class="day" id="day2Tab" type="button" role="tab" aria-selected="false" aria-controls="dayItineraryPanel" tabindex="-1" data-day="1">Day 2</button>
+            <button class="day" id="day3Tab" type="button" role="tab" aria-selected="false" aria-controls="dayItineraryPanel" tabindex="-1" data-day="2">Day 3</button>
+            <button class="day" id="day4Tab" type="button" role="tab" aria-selected="false" aria-controls="dayItineraryPanel" tabindex="-1" data-day="3">Day 4</button>
+            <button class="day" id="day5Tab" type="button" role="tab" aria-selected="false" aria-controls="dayItineraryPanel" tabindex="-1" data-day="4">Day 5</button>
+            <button class="day" id="day6Tab" type="button" role="tab" aria-selected="false" aria-controls="dayItineraryPanel" tabindex="-1" data-day="5">Day 6</button>
+            <button class="day" id="day7Tab" type="button" role="tab" aria-selected="false" aria-controls="dayItineraryPanel" tabindex="-1" data-day="6">Day 7</button>
         </div>
 
+        <div class="day-itinerary-panel" id="dayItineraryPanel" role="tabpanel" aria-labelledby="day1Tab" tabindex="0">
+            <div class="day-plan-header">
+                <p class="itinerary-eyebrow" id="dayPlanEyebrow">DAY 1 · ARRIVAL IN ORTISEI</p>
+                <h3 id="dayPlanTitle">Settle into the Dolomites</h3>
+            </div>
 
 <!-- DAY 1 ACTIVITIES -->
 
-        <div class="itinerary-list">
+        <div class="itinerary-list" id="itineraryList" aria-live="polite">
 
             <div class="itinerary-row">
                 <div class="activity-time">Arrival</div>
@@ -133,33 +138,87 @@
 
         </div>
 
+        <div class="itinerary-actions" aria-label="Itinerary actions">
+            <button class="itinerary-action-button add-item-button" id="addItineraryItem" type="button">
+                <span aria-hidden="true">+</span>
+                Add new item
+            </button>
+            <button class="itinerary-action-button ask-via-button" id="askViaForAddition" type="button">
+                Ask Via for a recommendation
+            </button>
+        </div>
+        <p class="itinerary-action-status" id="itineraryActionStatus" role="status" aria-live="polite"></p>
 
-
+        <div class="via-suggestion" id="viaSuggestion" aria-live="polite" hidden>
+            <p class="suggestion-label">VIA · SUGGESTION</p>
+            <h3 id="daySuggestionTitle">Take some time to explore Ortisei before dinner.</h3>
+            <p id="daySuggestionText">Wander through the village and enjoy the mountain views.</p>
+            <div class="suggestion-actions">
+                <button class="suggestion-add-button" id="addViaRecommendation" type="button">Add recommendation</button>
+                <button class="suggestion-dismiss-button" id="dismissViaRecommendation" type="button">Not now</button>
+            </div>
+        </div>
 
 <!-- MAP PREVIEW section -->
 
         <div class="itinerary-map">
-            <div class="map-pin pin-one"></div>
-            <div class="map-pin pin-two"></div>
-            <div class="map-pin pin-three"></div>
-            <div class="map-label">3 stops · 3.2 km on foot</div>
+            <iframe
+                id="itineraryMap"
+                title="Map of Day 1 stops near Ortisei"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=11.638%2C46.55%2C11.706%2C46.602&amp;layer=mapnik&amp;marker=46.5753%2C11.6717"
+                loading="lazy"></iframe>
+            <a class="map-label" id="itineraryMapLink" href="https://www.openstreetmap.org/?mlat=46.5753&amp;mlon=11.6717#map=14/46.5753/11.6717" target="_blank" rel="noopener noreferrer">
+                <span id="itineraryMapLabel">3 stops · 3.2 km on foot</span>
+                <span aria-hidden="true">Open map ↗</span>
+            </a>
         </div>
 
 
 
 
-<!-- VIA SUGGESTION section-->
-
-        <div class="via-suggestion">
-            <p class="suggestion-label">VIA · SUGGESTION</p>
-            <h3>Take some time to explore Ortisei before dinner.</h3>
-            <p>Wander through the village and enjoy the mountain views.</p>
-            <a href="#">Add to Day 1 →</a>
         </div>
 
     </section>
 
 </div>
+
+<dialog class="itinerary-dialog" id="itineraryItemDialog" aria-labelledby="itineraryDialogTitle">
+    <form id="itineraryItemForm">
+        <div class="itinerary-dialog-header">
+            <div>
+                <p class="itinerary-eyebrow" id="dialogDayLabel">DAY 1</p>
+                <h2 id="itineraryDialogTitle">Add an itinerary item</h2>
+            </div>
+            <button class="dialog-close-button" id="closeItineraryDialog" type="button" aria-label="Close dialog">×</button>
+        </div>
+
+        <label class="itinerary-form-field" for="newItemTitle">
+            Activity
+            <input id="newItemTitle" name="title" type="text" maxlength="80" required>
+        </label>
+        <label class="itinerary-form-field" for="newItemTime">
+            Time
+            <input id="newItemTime" name="time" type="text" maxlength="32" value="Afternoon" required>
+        </label>
+        <label class="itinerary-form-field" for="newItemType">
+            Type
+            <select id="newItemType" name="type">
+                <option value="activity">Activity</option>
+                <option value="stay">Stay</option>
+                <option value="restaurant">Restaurant</option>
+            </select>
+        </label>
+        <label class="itinerary-form-field" for="newItemDescription">
+            <span class="itinerary-form-label">Details <span>Optional</span></span>
+            <textarea id="newItemDescription" name="description" rows="3" maxlength="180"></textarea>
+        </label>
+
+        <div class="itinerary-dialog-actions">
+            <button class="dialog-cancel-button" id="cancelItineraryDialog" type="button">Cancel</button>
+            <button class="dialog-submit-button" type="submit">Add to itinerary</button>
+        </div>
+    </form>
+</dialog>
 
 </body>
 </html>

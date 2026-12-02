@@ -17,7 +17,7 @@
 
 #tripHero {
     grid-column: 1 / -1;
-    min-height: 500px;
+    min-height: 360px;
 
     background-image: url("../images/dolomites.png");
     background-size: cover;
@@ -29,7 +29,8 @@
 }
 
 .trip-overlay {
-    min-height: 500px;
+    box-sizing: border-box;
+    min-height: 360px;
     padding: 24px;
 
     display: flex;
@@ -51,19 +52,22 @@
 }
 
 .trip-button {
-    margin-top: 24px;
+    align-self: flex-start;
+    box-sizing: border-box;
+    min-height: 48px;
+    margin-top: 18px;
     background: white;
     color: var(--green-dark);
 
     text-decoration: none;
     border-radius: 30px;
-    padding: 14px 20px;
+    padding: 12px 18px;
 
     display: flex;
     justify-content: space-between;
     align-items: center;
 
-    width: 150px;
+    width: 190px;
 }
 
 .trip-content {
@@ -151,7 +155,10 @@
 }
 
 .day {
+    display: block;
+    width: 100%;
     padding: 13px 8px;
+    border: 0;
     border-radius: 12px;
 
     text-align: center;
@@ -160,12 +167,36 @@
 
     color: var(--green-dark);
     background: transparent;
+    font-family: inherit;
     cursor: pointer;
 }
 
 .day.active {
     background: var(--green);
     color: white;
+}
+
+.day:focus-visible {
+    outline: 3px solid #9fb3aa;
+    outline-offset: 2px;
+}
+
+.day-itinerary-panel {
+    min-width: 0;
+}
+
+.day-plan-header {
+    margin-bottom: 4px;
+}
+
+.day-plan-header .itinerary-eyebrow {
+    margin: 0 0 6px;
+}
+
+.day-plan-header h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    font-weight: 600;
 }
 
 
@@ -178,7 +209,7 @@
 
 .itinerary-row {
     display: grid;
-    grid-template-columns: 75px minmax(0, 1fr) 120px;
+    grid-template-columns: 30px 75px minmax(0, 1fr) 120px 36px;
 
     align-items: center;
     gap: 16px;
@@ -187,6 +218,20 @@
     padding: 14px 0;
 
     border-bottom: 1px solid #e6e8e5;
+}
+
+.activity-completion {
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+}
+
+.activity-completion input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--green);
+    cursor: pointer;
 }
 
 .activity-time {
@@ -202,11 +247,28 @@
     margin: 0 0 6px;
 }
 
+.activity-details {
+    min-width: 0;
+}
+
 .activity-details p {
     font-size: 12px;
     color: #929b95;
     margin: 0;
     line-height: 1.5;
+}
+
+.activity-details p[hidden] {
+    display: none;
+}
+
+.itinerary-row.is-complete .activity-details h3 {
+    color: #788780;
+    text-decoration: line-through;
+}
+
+.itinerary-row.is-complete .activity-details p {
+    color: #a4aca7;
 }
 
 
@@ -240,58 +302,182 @@
     color: #a66b4e;
 }
 
+.activity-actions {
+    position: relative;
+    justify-self: end;
+    align-self: center;
+    z-index: 2;
+}
+
+.activity-menu-trigger {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    color: #647a70;
+    cursor: pointer;
+    list-style: none;
+}
+
+.activity-menu-trigger::-webkit-details-marker {
+    display: none;
+}
+
+.activity-menu-trigger:hover,
+.activity-actions[open] .activity-menu-trigger {
+    background: #eef3f0;
+    color: var(--green-dark);
+}
+
+.activity-menu-trigger:focus-visible,
+.activity-remove-button:focus-visible {
+    outline: 3px solid #9fb3aa;
+    outline-offset: 2px;
+}
+
+.activity-menu-trigger span {
+    font-size: 23px;
+    line-height: 1;
+    transform: translateY(-4px);
+}
+
+.activity-menu {
+    position: absolute;
+    top: calc(100% + 4px);
+    right: 0;
+    z-index: 10;
+    min-width: 144px;
+    padding: 5px;
+    border: 1px solid #e3e9e5;
+    border-radius: 12px;
+    background: white;
+    box-shadow: 0 8px 24px #203b3224;
+}
+
+.activity-remove-button {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #a3483f;
+    font: inherit;
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.activity-remove-button:hover {
+    background: #fff3f1;
+}
+
+.itinerary-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.itinerary-action-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 11px 16px;
+    border: 1px solid transparent;
+    border-radius: 24px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.itinerary-action-button:hover,
+.suggestion-actions button:hover {
+    transform: translateY(-1px);
+}
+
+.itinerary-action-button:focus-visible,
+.suggestion-actions button:focus-visible,
+.itinerary-dialog button:focus-visible,
+.itinerary-dialog input:focus-visible,
+.itinerary-dialog select:focus-visible,
+.itinerary-dialog textarea:focus-visible {
+    outline: 3px solid #9fb3aa;
+    outline-offset: 2px;
+}
+
+.add-item-button {
+    background: var(--green);
+    color: white;
+}
+
+.add-item-button:hover {
+    background: var(--green-dark);
+}
+
+.add-item-button span {
+    font-size: 20px;
+    line-height: 1;
+}
+
+.ask-via-button {
+    border-color: #d7e0da;
+    background: white;
+    color: var(--green-dark);
+}
+
+.ask-via-button:hover {
+    border-color: #a8bcb2;
+    background: #f5f8f6;
+}
+
+.itinerary-action-status {
+    min-height: 1em;
+    margin: 10px 0 0;
+    color: #72857c;
+    font-size: 12px;
+}
+
 
 /* ------------------MAP PREVIEW---------------------- */
 
 .itinerary-map {
     position: relative;
-
-    height: 150px;
+    height: 280px;
     margin-top: 24px;
-
     background: #eaede9;
     border-radius: 18px;
     overflow: hidden;
 }
 
-.map-pin {
-    position: absolute;
-
-    width: 18px;
-    height: 18px;
-
-    background: #c45442;
-    border: 3px solid white;
-    border-radius: 50%;
-}
-
-.pin-one {
-    top: 30%;
-    left: 18%;
-}
-
-.pin-two {
-    top: 55%;
-    left: 48%;
-}
-
-.pin-three {
-    top: 25%;
-    left: 77%;
+.itinerary-map iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
 }
 
 .map-label {
     position: absolute;
+    z-index: 1;
     bottom: 12px;
     left: 12px;
-
+    display: flex;
+    align-items: center;
+    gap: 12px;
     padding: 10px 20px;
-
     background: white;
     border-radius: 30px;
-
     font-size: 11px;
     font-weight: 700;
+    color: var(--green-dark);
+    text-decoration: none;
+    box-shadow: 0 2px 8px rgba(47, 74, 66, 0.15);
 }
 
 
@@ -305,6 +491,10 @@
     color: white;
 
     border-radius: 22px;
+}
+
+.via-suggestion[hidden] {
+    display: none;
 }
 
 .suggestion-label {
@@ -328,11 +518,160 @@
     margin-bottom: 16px;
 }
 
-.via-suggestion a {
-    color: white;
+.suggestion-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.suggestion-actions button {
+    min-height: 42px;
+    padding: 10px 16px;
+    border: 1px solid transparent;
+    border-radius: 24px;
+    font: inherit;
     font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.suggestion-add-button {
+    background: white;
+    color: var(--green-dark);
+}
+
+.suggestion-actions .suggestion-dismiss-button {
+    border-color: #ffffff80;
+    background: transparent;
+    color: white;
+}
+
+.suggestion-dismiss-button:hover {
+    background: #ffffff1a;
+}
+
+.itinerary-dialog {
+    width: min(460px, calc(100vw - 32px));
+    max-width: none;
+    max-height: calc(100dvh - 32px);
+    padding: 0;
+    border: 0;
+    border-radius: 22px;
+    color: var(--green-dark);
+    background: white;
+    box-shadow: 0 20px 60px #203b322e;
+}
+
+.itinerary-dialog::backdrop {
+    background: #1d302b80;
+    backdrop-filter: blur(2px);
+}
+
+.itinerary-dialog form {
+    display: grid;
+    gap: 16px;
+    padding: 24px;
+}
+
+.itinerary-dialog-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.itinerary-dialog-header .itinerary-eyebrow {
+    margin: 0 0 6px;
+}
+
+.itinerary-dialog-header h2 {
+    margin: 0;
+    font-family: Manrope, sans-serif;
+    font-size: 21px;
     font-weight: 600;
-    text-decoration: none;
+}
+
+.dialog-close-button {
+    flex: 0 0 auto;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: #f0f3f1;
+    color: var(--green-dark);
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.itinerary-form-field {
+    display: grid;
+    gap: 7px;
+    color: var(--green-dark);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.itinerary-form-label {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+}
+
+.itinerary-form-label span {
+    display: inline;
+    color: #89978f;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.itinerary-form-field input,
+.itinerary-form-field select,
+.itinerary-form-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 12px;
+    border: 1px solid #dce4df;
+    border-radius: 10px;
+    background: white;
+    color: #293d35;
+    font: inherit;
+    font-size: 14px;
+}
+
+.itinerary-form-field textarea {
+    min-height: 86px;
+    resize: vertical;
+}
+
+.itinerary-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.itinerary-dialog-actions button {
+    min-height: 42px;
+    padding: 10px 16px;
+    border: 1px solid transparent;
+    border-radius: 24px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.itinerary-dialog-actions .dialog-cancel-button {
+    border-color: #d7e0da;
+    background: white;
+    color: var(--green-dark);
+}
+
+.dialog-submit-button {
+    background: var(--green);
+    color: white;
 }
 
 
@@ -361,5 +700,80 @@
         width: 100%;
         text-align: center;
         box-sizing: border-box;
+    }
+}
+
+@media (max-width: 599px) {
+    #tripHero,
+    .trip-overlay {
+        min-height: 320px;
+    }
+
+    .trip-overlay {
+        padding: 20px;
+    }
+
+    #tripItinerary {
+        padding: 24px 16px;
+    }
+
+    .day {
+        padding: 12px 2px;
+        font-size: 11px;
+    }
+
+    .itinerary-row {
+        grid-template-columns: 26px 70px minmax(0, 1fr) 36px;
+        gap: 12px;
+    }
+
+    .activity-completion {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+    }
+
+    .activity-time {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .activity-details {
+        grid-column: 3;
+        grid-row: 1;
+    }
+
+    .activity-tag {
+        grid-column: 3;
+        grid-row: 2;
+        justify-self: start;
+    }
+
+    .activity-actions {
+        grid-column: 4;
+        grid-row: 1 / span 2;
+    }
+
+    .itinerary-actions {
+        flex-direction: column;
+    }
+
+    .itinerary-action-button {
+        width: 100%;
+    }
+
+    .itinerary-dialog form {
+        padding: 20px;
+    }
+
+    .itinerary-map {
+        height: 230px;
+    }
+
+    .map-label {
+        left: 8px;
+        bottom: 8px;
+        gap: 8px;
+        padding: 9px 12px;
+        font-size: 10px;
     }
 }
