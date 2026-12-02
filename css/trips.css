@@ -3,6 +3,7 @@
 /* ------------------TRIPS PAGE----------------------- */
 /*----------------------------------------------------*/
 
+/* PAGE TITLE */
 .trips-page {
     display: grid;
     gap: var(--card-gap);
@@ -13,6 +14,7 @@
 }
 
 
+/* UPCOMING TRIP */
 /* ------------------TRIP HERO---------------------- */
 
 #tripHero {
@@ -86,17 +88,8 @@
     margin: 0 0 8px;
 }
 
-.match-badge {
-    width: fit-content;
-    padding: 8px 12px;
-    border-radius: 20px;
-    background: #000000a2;
-    color: white;
-    font-size: 12px;
-}
-
-
 /*----------------------------------------------------*/
+/* TRIP ITINERARY */
 /* ------------------ITINERARY------------------------ */
 /*----------------------------------------------------*/
 
@@ -200,6 +193,7 @@
 }
 
 
+/* ITINERARY ACTIVITIES */
 /* ------------------ACTIVITY ROWS---------------------- */
 
 .itinerary-list {
@@ -256,10 +250,6 @@
     color: #929b95;
     margin: 0;
     line-height: 1.5;
-}
-
-.activity-details p[hidden] {
-    display: none;
 }
 
 .itinerary-row.is-complete .activity-details h3 {
@@ -373,6 +363,7 @@
     background: #fff3f1;
 }
 
+/* ITINERARY ACTIONS */
 .itinerary-actions {
     display: flex;
     flex-wrap: wrap;
@@ -486,36 +477,6 @@
 .via-suggestion {
     margin-top: var(--card-gap);
     padding: var(--card-padding);
-
-    background: #58796f;
-    color: white;
-
-    border-radius: 22px;
-}
-
-.via-suggestion[hidden] {
-    display: none;
-}
-
-.via-suggestion .suggestion-label {
-    font-size: 11px;
-    font-weight: 600;
-    color: #d6e3dc;
-    margin: 0 0 var(--eyebrow-gap);
-}
-
-.via-suggestion h3 {
-    font-size: 17px;
-    font-weight: 600;
-    color: white;
-
-    margin: 0 0 10px;
-}
-
-.via-suggestion p {
-    font-size: 13px;
-    color: #e1e9e4;
-    margin-bottom: 16px;
 }
 
 .suggestion-actions {
@@ -551,6 +512,7 @@
     background: #ffffff1a;
 }
 
+/* ADD ITINERARY ITEM DIALOG */
 .itinerary-dialog {
     width: min(460px, calc(100vw - 32px));
     max-width: none;

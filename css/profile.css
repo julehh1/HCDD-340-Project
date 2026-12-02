@@ -1,7 +1,9 @@
+/* PAGE TITLE */
 header {
     grid-column: 1 / -1;
 }
 
+/* PROFILE DETAILS */
 .profile-pic {
   width: 150px;         
   height: 150px;
@@ -15,6 +17,7 @@ header {
     grid-column: 1 / -1;
 }
 
+/* PROFILE FORM */
 /* -----------------Form---------------------- */
 
 #profileFields {
@@ -95,11 +98,8 @@ header {
     color: #333;
 }
 
+/* SAVED PROFILE CARD */
 /* -----------------load profile---------------------- */
-[hidden] {
-    display: none !important;   
-}
-
 #profileView {
     margin-top: 24px;
     border: 1px solid #e3e8e6;

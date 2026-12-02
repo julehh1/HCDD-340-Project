@@ -1,3 +1,4 @@
+/* PAGE TITLE */
 .trips-overview-page {
     align-content: start;
 }
@@ -16,6 +17,7 @@
     margin: 0;
 }
 
+/* PAGE TITLE AND EMPTY STATE ACTIONS */
 .trip-plan-link,
 .trip-overview-empty a {
     display: inline-flex;
@@ -31,6 +33,7 @@
     white-space: nowrap;
 }
 
+/* TRIP SUMMARY */
 .trip-overview-stats {
     display: grid;
     grid-column: 1 / -1;
@@ -63,6 +66,7 @@
     font-size: 13px;
 }
 
+/* TRIP FILTERS */
 .trip-overview-toolbar {
     display: flex;
     grid-column: 1 / -1;
@@ -100,6 +104,7 @@
     color: white;
 }
 
+/* TRIP LIST */
 .trip-overview-list {
     display: grid;
     grid-column: 1 / -1;
@@ -125,10 +130,6 @@
 .trip-overview-card:hover {
     transform: translateY(-2px);
     box-shadow: 0 10px 28px rgba(47, 74, 66, 0.1);
-}
-
-.trip-overview-card[hidden] {
-    display: none;
 }
 
 .trip-overview-card:focus-visible,
@@ -206,13 +207,10 @@
     font-weight: 700;
 }
 
+/* EMPTY STATE */
 .trip-overview-empty {
     grid-column: 1 / -1;
     text-align: center;
-}
-
-.trip-overview-empty[hidden] {
-    display: none;
 }
 
 .trip-overview-empty h2 {
@@ -223,6 +221,7 @@
     color: #728b83;
 }
 
+/* RESPONSIVE LAYOUT */
 @media (max-width: 900px) {
     .trip-overview-stats {
         grid-template-columns: repeat(2, minmax(0, 1fr));

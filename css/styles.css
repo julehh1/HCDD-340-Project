@@ -1,4 +1,6 @@
-/* Use 50px page gutters, 24px top/card gaps, and an 8px eyebrow gap; compact these on mobile. */
+/* 50px page gutters, 24px top/card gaps, and an 8px eyebrow gap */
+
+/* SHARED PAGE LAYOUT */
 :root {
     --bg: #EFEFEF;
     --green-dark: #2f4a42;
@@ -9,7 +11,6 @@
     --card-gap: 24px;
     --card-padding: 24px;
     --eyebrow-gap: 8px;
-    --gap: var(--card-gap);
 }
 
 body {
@@ -24,6 +25,10 @@ section {
     border-radius: 24px;
     padding: var(--card-padding);
     scroll-margin-top: 90px;
+}
+
+[hidden] {
+    display: none !important;
 }
 
 header {
@@ -162,6 +167,42 @@ nav {
     margin-top: 0;
 }
 
+/* SHARED BADGE AND SUGGESTION STYLES */
+.match-badge {
+    width: fit-content;
+    padding: 8px 12px;
+    border-radius: 20px;
+    background: #000000a2;
+    color: white;
+    font-size: 12px;
+}
+
+.via-suggestion {
+    background: #58796f;
+    color: white;
+    border-radius: 22px;
+}
+
+.via-suggestion .suggestion-label {
+    margin: 0 0 var(--eyebrow-gap);
+    color: #d6e3dc;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.via-suggestion h3 {
+    margin: 0 0 10px;
+    color: white;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.via-suggestion p {
+    margin-bottom: 16px;
+    color: #e1e9e4;
+    font-size: 13px;
+}
+
 h1 {
     font-family: Manrope;
     font-size: 34px;
@@ -190,7 +231,6 @@ small {
 @media (min-width: 768px) {
     .container {
         grid-template-columns: repeat(8, 1fr);
-        padding: var(--page-top-gap) var(--page-gutter) var(--page-bottom-gap);
     }
 }
 
@@ -199,9 +239,6 @@ small {
 @media (min-width: 1100px) {
     .container {
         grid-template-columns: repeat(12, minmax(0, 1fr));
-        column-gap: var(--card-gap);
-        row-gap: var(--card-gap);
-        padding: var(--page-top-gap) var(--page-gutter) var(--page-bottom-gap);
     }
 }
 
