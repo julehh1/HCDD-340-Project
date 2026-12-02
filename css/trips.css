@@ -19,7 +19,7 @@
     grid-column: 1 / -1;
     min-height: 500px;
 
-    background-image: url("images/dolomites.png");
+    background-image: url("../images/dolomites.png");
     background-size: cover;
     background-position: center;
 

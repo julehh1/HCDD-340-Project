@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="../css/home.css">
     <link rel="stylesheet" href="../css/chat.css">
     <link rel="manifest" href="../pwa-manifest.json">
+    <script src="../js/chat.js" defer></script>
     <title>Chat</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,7 +25,7 @@
 
         <ul class="menu">
             <li><a href="chat.html"><span>Chat</span></a></li>
-            <li><a href="trips.html"><span>Trips</span></a></li>
+            <li><a href="trips.html"><span>My Trips</span></a></li>
             <li><a href="explore.html"><span>Explore</span></a></li>
             <li><a href="profile.html"><span>Profile</span></a></li>
         </ul>
@@ -33,20 +34,122 @@
     </nav>
 
     <main class="container chat-page">
-        <header>
-            <div>
-                <p class="eyebrow">Your AI travel companion</p>
-                <h1>Chat with Via</h1>
-            </div>
-        </header>
+        <section id="chatConversation" aria-label="Conversation with Via">
+            <header class="chat-header">
+                <div>
+                    <p class="eyebrow">Your AI travel companion</p>
+                    <h1>Dream it. Via plans it.</h1>
+                </div>
+                <p class="chat-status"><span class="chat-status-dot"></span>Via is online</p>
+            </header>
 
-        <section id="homeChat" aria-labelledby="chatTitle">
-            <h2 id="chatTitle">Via chat</h2>
-            <div class="message">Tell me where you want to go, or simply how you want to feel.</div>
-            <div class="user-message">I want to use my 2 weeks PTO somewhere fun with hiking.</div>
-            <div class="message">The Dolomites are perfect for you.</div>
-            <input type="text" aria-label="Message Via" placeholder="Ask Via to plan anything...">
+            <div class="chat-thread" aria-live="polite">
+                <div class="chat-date-divider"><span>Today</span></div>
+
+                <article class="chat-message assistant">
+                    <div class="chat-avatar" aria-hidden="true">V</div>
+                    <div class="chat-message-body">
+                        <p class="chat-sender">Via</p>
+                        <div class="message">Tell me where you want to go—or simply how you want to feel.</div>
+                        <time>10:24 AM</time>
+                    </div>
+                </article>
+
+                <article class="chat-message user">
+                    <div class="chat-message-body">
+                        <div class="user-message">I want to use my 2 weeks PTO to go somewhere fun. I want to relax, but I also still want to do some hiking and scenic traveling. Where should I go?</div>
+                        <time>You · 10:25 AM</time>
+                    </div>
+                </article>
+
+                <article class="chat-message assistant">
+                    <div class="chat-avatar" aria-hidden="true">V</div>
+                    <div class="chat-message-body">
+                        <p class="chat-sender">Via</p>
+                        <div class="message">
+                            The Dolomites are perfect for you. I’d mix iconic ridge walks, a quiet lake day, and cozy rifugios with mountain views.
+                            <p>Fly into Venice from $486, then stay in Ortisei for easy access to the best trails.</p>
+                            <div class="chat-offers">
+                                <div class="chat-offer">
+                                    <span class="chat-offer-icon flight" aria-hidden="true"></span>
+                                    <span class="chat-offer-details">Newark (EWR) → Venice (VCE)<small>1 stop, round trip</small></span>
+                                    <strong>$486</strong>
+                                </div>
+                                <div class="chat-offer">
+                                    <span class="chat-offer-icon stay" aria-hidden="true"></span>
+                                    <span class="chat-offer-details">Alpine Lodge Ortisei<small>6 nights, breakfast included</small></span>
+                                    <strong>$486</strong>
+                                </div>
+                            </div>
+                        </div>
+                        <time>10:25 AM</time>
+                    </div>
+                </article>
+            </div>
+
+            <div class="chat-composer">
+                <div class="chat-prompts" aria-label="Suggested prompts">
+                    <button type="button" data-prompt="Surprise me">Surprise me</button>
+                    <button type="button" data-prompt="Find a trip under $2,000">Under $2,000</button>
+                    <button type="button" data-prompt="Plan a trip under 7 days">Under 7 days</button>
+                    <button type="button" data-prompt="Plan a weekend trip">Weekend trip</button>
+                </div>
+                <form class="chat-input-row" id="chatForm">
+                    <button class="chat-attach" type="button" aria-label="Add to your message">+</button>
+                    <input id="chatInput" type="text" aria-label="Message Via" placeholder="Ask Via to plan anything...">
+                    <button class="chat-send" type="submit" aria-label="Send message">→</button>
+                </form>
+                <small class="chat-disclaimer">Via can make mistakes. Check important travel details.</small>
+            </div>
         </section>
+
+        <aside class="chat-sidebar" aria-label="Trip details and recommendations">
+            <section class="chat-pick-card" aria-label="Via's pick for you">
+                <div class="pick-overlay">
+                    <div class="match-badge">84% match</div>
+                    <div class="pick-content">
+                        <p class="pick-label">VIA'S PICK FOR YOU</p>
+                        <h2>Dolomites, trail by trail</h2>
+                        <p>7 days • Jun 12-19 • 2 travelers</p>
+                        <a href="trips.html" class="pick-button">Explore my plan<span>→</span></a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="chat-side-card" aria-labelledby="nearbyTitle">
+                <header class="chat-side-heading">
+                    <div>
+                        <p class="eyebrow">Made for your trip</p>
+                        <h2 id="nearbyTitle">Explore nearby</h2>
+                    </div>
+                    <a class="chat-see-all" href="explore.html">See all</a>
+                </header>
+                <div class="chat-nearby-grid">
+                    <a href="explore.html" class="chat-nearby-card">
+                        <img src="../images/dolomites.png" alt="">
+                        <span>Sunrise at Seceda</span>
+                        <small>Val Gardena · Moderate</small>
+                    </a>
+                    <a href="explore.html" class="chat-nearby-card">
+                        <img src="../images/dolomites.png" alt="">
+                        <span>Lago di Braies loop</span>
+                        <small>Braies · Easy</small>
+                    </a>
+                    <a href="explore.html" class="chat-nearby-card">
+                        <img src="../images/dolomites.png" alt="">
+                        <span>Tre Cime circuit</span>
+                        <small>Auronzo · Iconic hike</small>
+                    </a>
+                </div>
+            </section>
+
+            <div class="via-suggestion">
+                <p class="suggestion-label">Via AI</p>
+                <h3>I found a quiet sunset spot 8 minutes from your hotel.</h3>
+                <p>Book the trip, don’t miss out!</p>
+                <a href="trips.html">Show me →</a>
+            </div>
+        </aside>
     </main>
 </body>
 

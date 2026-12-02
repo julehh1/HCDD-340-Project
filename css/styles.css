@@ -243,3 +243,15 @@ small {
         align-content: start;
     }
 }
+
+@media (max-width: 767px) {
+    nav {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 16px;
+    }
+
+    .menu {
+        gap: 8px;
+    }
+}
