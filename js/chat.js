@@ -20,10 +20,10 @@ const appendMessage = (role, text) => {
     article.className = `chat-message ${role}`;
 
     if (role === "assistant") {
-        const avatar = document.createElement("div");
+        const avatar = document.createElement("img");
         avatar.className = "chat-avatar";
-        avatar.setAttribute("aria-hidden", "true");
-        avatar.textContent = "V";
+        avatar.src = "../images/app%20logo.png";
+        avatar.alt = "";
         article.append(avatar);
     }
 
