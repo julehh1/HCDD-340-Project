@@ -67,19 +67,123 @@
 /* EXPLORE NEARBY */
 /* ------------------EXPLORE card---------------------- */
 
-.explore-cards {
+.home-explore-heading {
     display: flex;
-    gap: var(--card-gap);
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.home-explore-heading .eyebrow {
+    margin-bottom: 4px;
+}
+
+.home-explore-heading h2 {
+    margin: 0;
+}
+
+.home-explore-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex: 0 0 auto;
+    padding: 9px 13px;
+    border-radius: 22px;
+    background: #edf3ef;
+    color: var(--green-dark);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.home-explore-more:hover {
+    background: #dce8e2;
+}
+
+.home-explore-more:focus-visible,
+.home-explore-like:focus-visible {
+    outline: 3px solid #9fb3aa;
+    outline-offset: 2px;
+}
+
+.explore-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
     margin-top: var(--card-gap);
 }
 
 .explore-card {
-    flex: 1;
-    height: 120px;
-
+    overflow: hidden;
+    min-width: 0;
+    border: 1px solid #e6ebe8;
     border-radius: 16px;
+    background: #fbfcfb;
+}
 
-    background: lightgray;
+.explore-card-image {
+    position: relative;
+    height: 115px;
+    background: #e3eae5;
+}
+
+.explore-card-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.home-explore-like {
+    position: absolute;
+    top: 9px;
+    right: 9px;
+    display: grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: white;
+    color: #52675f;
+    font: inherit;
+    font-size: 21px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 2px 8px #18352b24;
+}
+
+.home-explore-like:hover,
+.home-explore-like[aria-pressed="true"] {
+    color: #b94d58;
+}
+
+.explore-card-details {
+    padding: 12px;
+}
+
+.explore-card-location {
+    margin: 0 0 4px;
+    color: #72857c;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.explore-card-details h3 {
+    margin: 0 0 6px;
+    font-family: Manrope, sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.explore-card-details > p:last-child {
+    margin: 0;
+    color: #72857c;
+    font-size: 11px;
+    line-height: 1.45;
 }
 
 
@@ -193,5 +297,15 @@
 @media (max-width: 599px) {
     .tiles {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 380px) {
+    .explore-cards {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .explore-card-image {
+        height: 160px;
     }
 }

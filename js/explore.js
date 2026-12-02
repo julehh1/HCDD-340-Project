@@ -82,7 +82,26 @@ const recommendedDestinations = [
     }
 ];
 
-const allDestinations = bookedRecommendations.concat(recommendedDestinations);
+const tripActivityRecommendations = [
+    {
+        id: "sunrise-seceda",
+        name: "Sunrise at Seceda",
+        region: "Seceda · Val Gardena",
+        description: "Take the first cable car up for a quieter start on the ridgeline.",
+        image: "../images/dolomites.png",
+        alt: "Mountain ridgeline above the Dolomites"
+    },
+    {
+        id: "braies-loop",
+        name: "Lago di Braies loop",
+        region: "Lago di Braies · 5.1 km",
+        description: "Walk the lakeside trail early for a peaceful day by the water.",
+        image: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=80",
+        alt: "Alpine lake surrounded by mountain peaks"
+    }
+];
+
+const allDestinations = bookedRecommendations.concat(recommendedDestinations, tripActivityRecommendations);
 const likedDestinationGrid = document.querySelector("#likedDestinationGrid");
 const likedEmpty = document.querySelector("#likedEmpty");
 const bookedSection = document.querySelector("#bookedRecommendations");

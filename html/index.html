@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="../css/home.css" />
     <link rel="stylesheet" href="../css/chat.css" />
     <script src="../js/chat.js" defer></script>
+    <script src="../js/home-explore.js" defer></script>
     <title>Home</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -123,13 +124,36 @@
 <!--EXPLORE NEARBY-->
 
             <section id="homeExplore">
-                <h2>Explore nearby</h2>
+                <header class="home-explore-heading">
+                    <div>
+                        <p class="eyebrow">Inspired by your booked trip</p>
+                        <h2>Explore nearby</h2>
+                    </div>
+                    <a class="home-explore-more" href="explore.html">Show more <span aria-hidden="true">→</span></a>
+                </header>
                 <div class="explore-cards">
-
-                    <div class="explore-card"></div>
-                    <div class="explore-card"></div>
-                    <div class="explore-card"></div>
-
+                    <article class="explore-card">
+                        <div class="explore-card-image">
+                            <img src="../images/dolomites.png" alt="Mountain ridgeline above the Dolomites">
+                            <button class="home-explore-like" type="button" data-destination-id="sunrise-seceda" data-destination-name="Sunrise at Seceda" aria-label="Like Sunrise at Seceda" aria-pressed="false">♡</button>
+                        </div>
+                        <div class="explore-card-details">
+                            <p class="explore-card-location">Seceda · Val Gardena</p>
+                            <h3>Sunrise at Seceda</h3>
+                            <p>Take the first cable car up for a quieter start on the ridgeline.</p>
+                        </div>
+                    </article>
+                    <article class="explore-card">
+                        <div class="explore-card-image">
+                            <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=80" alt="Alpine lake surrounded by mountain peaks">
+                            <button class="home-explore-like" type="button" data-destination-id="braies-loop" data-destination-name="Lago di Braies loop" aria-label="Like Lago di Braies loop" aria-pressed="false">♡</button>
+                        </div>
+                        <div class="explore-card-details">
+                            <p class="explore-card-location">Lago di Braies · 5.1 km</p>
+                            <h3>Lago di Braies loop</h3>
+                            <p>Walk the lakeside trail early for a peaceful day by the water.</p>
+                        </div>
+                    </article>
                 </div>
             </section>
 
