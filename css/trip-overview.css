@@ -35,7 +35,7 @@
     display: grid;
     grid-column: 1 / -1;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px;
+    gap: var(--card-gap);
     padding: 0;
     background: transparent;
 }
@@ -69,7 +69,6 @@
     align-items: center;
     justify-content: space-between;
     gap: 20px;
-    margin-top: 8px;
 }
 
 .trip-overview-toolbar h2 {
@@ -104,14 +103,14 @@
 .trip-overview-list {
     display: grid;
     grid-column: 1 / -1;
-    gap: 16px;
+    gap: var(--card-gap);
     min-width: 0;
 }
 
 .trip-overview-card {
     display: grid;
     grid-template-columns: minmax(240px, 34%) minmax(0, 1fr);
-    gap: 24px;
+    gap: var(--card-gap);
     min-width: 0;
     padding: 16px;
     border: 1px solid #e1e9e4;
@@ -243,7 +242,7 @@
 
     .trip-overview-card {
         grid-template-columns: minmax(0, 1fr);
-        gap: 16px;
+        gap: var(--card-gap);
     }
 
     .trip-overview-image {

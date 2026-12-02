@@ -540,7 +540,7 @@ html.chat-document::-webkit-scrollbar,
     display: grid;
     grid-column: 1 / -1;
     align-content: start;
-    gap: 16px;
+    gap: var(--card-gap);
     min-width: 0;
 }
 
@@ -563,7 +563,7 @@ html.chat-document::-webkit-scrollbar,
 }
 
 .chat-side-heading .eyebrow {
-    margin-top: 0;
+    margin: 0 0 var(--eyebrow-gap);
 }
 
 .recommendation-carousel {
@@ -616,7 +616,7 @@ html.chat-document::-webkit-scrollbar,
 }
 
 .recommendation-copy .eyebrow {
-    margin: 0 0 5px;
+    margin: 0 0 var(--eyebrow-gap);
     font-size: 10px;
     letter-spacing: 0.7px;
 }
@@ -730,7 +730,8 @@ html.chat-document::-webkit-scrollbar,
         flex: 1;
         grid-template-rows: minmax(0, 1fr);
         min-height: 0;
-        padding: 0 50px 0 0;
+        box-sizing: border-box;
+        padding: var(--page-top-gap) var(--page-gutter) 0 0;
         overflow: hidden;
     }
 
@@ -759,7 +760,7 @@ html.chat-document::-webkit-scrollbar,
         align-self: stretch;
         height: 100%;
         min-height: 0;
-        gap: 16px;
+        gap: var(--card-gap);
         padding: 0;
         box-sizing: border-box;
     }

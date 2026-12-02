@@ -5,7 +5,7 @@
 
 .trips-page {
     display: grid;
-    gap: 24px;
+    gap: var(--card-gap);
 }
 
 #tripsHeader {
@@ -31,7 +31,7 @@
 .trip-overlay {
     box-sizing: border-box;
     min-height: 360px;
-    padding: 24px;
+    padding: var(--card-padding);
 
     display: flex;
     flex-direction: column;
@@ -83,7 +83,7 @@
 
 .trip-content h1 {
     color: white;
-    margin: 8px 0;
+    margin: 0 0 8px;
 }
 
 .match-badge {
@@ -102,7 +102,7 @@
 
 #tripItinerary {
     grid-column: 1 / -1;
-    padding: 32px;
+    padding: var(--card-padding);
     border-radius: 24px;
     background: white;
     min-width: 0;
@@ -122,7 +122,7 @@
     font-size: 11px;
     font-weight: 700;
     color: #c76a53;
-    margin-bottom: 10px;
+    margin: 0 0 var(--eyebrow-gap);
 }
 
 .itinerary-header h2 {
@@ -190,7 +190,7 @@
 }
 
 .day-plan-header .itinerary-eyebrow {
-    margin: 0 0 6px;
+    margin: 0 0 var(--eyebrow-gap);
 }
 
 .day-plan-header h3 {
@@ -449,7 +449,7 @@
 .itinerary-map {
     position: relative;
     height: 280px;
-    margin-top: 24px;
+    margin-top: var(--card-gap);
     background: #eaede9;
     border-radius: 18px;
     overflow: hidden;
@@ -484,8 +484,8 @@
 /* ------------------VIA SUGGESTION---------------------- */
 
 .via-suggestion {
-    margin-top: 24px;
-    padding: 24px;
+    margin-top: var(--card-gap);
+    padding: var(--card-padding);
 
     background: #58796f;
     color: white;
@@ -497,11 +497,11 @@
     display: none;
 }
 
-.suggestion-label {
+.via-suggestion .suggestion-label {
     font-size: 11px;
     font-weight: 600;
     color: #d6e3dc;
-    margin: 0 0 10px;
+    margin: 0 0 var(--eyebrow-gap);
 }
 
 .via-suggestion h3 {
@@ -571,7 +571,7 @@
 .itinerary-dialog form {
     display: grid;
     gap: 16px;
-    padding: 24px;
+    padding: var(--card-padding);
 }
 
 .itinerary-dialog-header {
@@ -582,7 +582,7 @@
 }
 
 .itinerary-dialog-header .itinerary-eyebrow {
-    margin: 0 0 6px;
+    margin: 0 0 var(--eyebrow-gap);
 }
 
 .itinerary-dialog-header h2 {
@@ -683,7 +683,7 @@
 /*----------------------------------------------------*/
 @media (max-width: 767px) {
     .via-suggestion {
-        padding: 20px;
+        padding: var(--card-padding);
         border-radius: 18px;
     }
 
@@ -705,11 +705,11 @@
     }
 
     .trip-overlay {
-        padding: 20px;
+        padding: var(--card-padding);
     }
 
     #tripItinerary {
-        padding: 24px 16px;
+        padding: var(--card-padding);
     }
 
     .day {
@@ -757,7 +757,7 @@
     }
 
     .itinerary-dialog form {
-        padding: 20px;
+        padding: var(--card-padding);
     }
 
     .itinerary-map {

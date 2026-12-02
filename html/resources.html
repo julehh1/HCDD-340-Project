@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="stylesheet" href="../css/essentials.css">
     <script src="../js/resources.js" defer></script>
-    <title>Find resources · Via</title>
+    <title>Find nearby resources · Via</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,19 +34,186 @@
 
 
 <!--PAGE TITLE-->
-    <main class="container essentials-page">
-        <header class="essentials-header">
-            <p class="eyebrow">Travel toolkit</p>
-            <h1>Find resources</h1>
-            <p>Helpful starting points for getting ready and staying safe on your trip.</p>
+    <main class="container essentials-page resources-page">
+<!--PAGE TITLE-->
+        <header class="essentials-header resources-page-header">
+            <div>
+                <p class="eyebrow">Travel toolkit</p>
+                <h1>Find nearby resources</h1>
+                <p>Helpful essentials close to your stay in Ortisei.</p>
+            </div>
+            <div class="resources-location" aria-label="Current search area: Ortisei, Italy">
+                <span class="location-mark" aria-hidden="true">+</span>
+                <span>Ortisei, Italy</span>
+                <span class="location-chevron" aria-hidden="true">⌄</span>
+            </div>
         </header>
+
+<!--NEARBY RESOURCE SEARCH-->
+        <div class="nearby-toolbar">
+            <label class="nearby-search" for="nearbySearch">
+                <span class="nearby-search-mark" aria-hidden="true">⌕</span>
+                <span class="nearby-visually-hidden">Search nearby resources</span>
+                <input id="nearbySearch" type="search" placeholder="Search pharmacies, restrooms, ATMs...">
+            </label>
+            <button class="nearby-action-button nearby-location-button" id="useTripLocation" type="button">
+                <span aria-hidden="true">+</span> Use trip location
+            </button>
+            <div class="nearby-filter-wrap">
+                <button class="nearby-action-button nearby-filter-toggle" id="nearbyFilterToggle" type="button" aria-expanded="false" aria-controls="nearbyFilterPanel">
+                    <span aria-hidden="true">☷</span> Filters
+                </button>
+                <div class="nearby-filter-panel" id="nearbyFilterPanel" hidden>
+                    <label><input id="nearbyOpenNow" type="checkbox"> Open now</label>
+                    <label><input id="nearbyAccessible" type="checkbox"> Accessible</label>
+                </div>
+            </div>
+            <p class="nearby-location-status" id="nearbyStatus" role="status" aria-live="polite">Sample locations near your trip</p>
+        </div>
+
+<!--NEARBY RESOURCE CATEGORIES-->
+        <div class="nearby-category-filters" role="group" aria-label="Filter nearby resources">
+            <button class="nearby-category-filter is-active" type="button" data-nearby-filter="all" aria-pressed="true"><span aria-hidden="true">+</span> All essentials</button>
+            <button class="nearby-category-filter" type="button" data-nearby-filter="restroom" aria-pressed="false"><span aria-hidden="true">WC</span> Restrooms</button>
+            <button class="nearby-category-filter" type="button" data-nearby-filter="pharmacy" aria-pressed="false"><span aria-hidden="true">+</span> Pharmacies</button>
+            <button class="nearby-category-filter" type="button" data-nearby-filter="atm" aria-pressed="false"><span aria-hidden="true">$</span> ATMs</button>
+            <button class="nearby-category-filter" type="button" data-nearby-filter="water" aria-pressed="false"><span aria-hidden="true">~</span> Drinking water</button>
+            <button class="nearby-category-filter" type="button" data-nearby-filter="wifi" aria-pressed="false"><span aria-hidden="true">Wi</span> Wi-Fi</button>
+        </div>
+
+<!--NEARBY RESOURCE RESULTS AND MAP-->
+        <div class="nearby-layout">
+            <aside class="nearby-results" aria-labelledby="nearbyResultsTitle">
+                <div class="nearby-results-heading">
+                    <h2 id="nearbyResultsTitle">What's nearby</h2>
+                    <p id="nearbyResultCount">5 places within a 10-minute walk</p>
+                </div>
+                <div class="nearby-resource-list" id="nearbyResourceList">
+                    <article class="nearby-place is-selected" data-place-id="pharmacy" data-category="pharmacy" data-open="true" data-accessible="true" data-distance="180 m · 2 min walk">
+                        <button class="nearby-place-select" type="button" data-place-select="pharmacy" aria-pressed="true" aria-label="Select Farmacia Stufan">
+                            <span class="nearby-place-badge" aria-hidden="true">+</span>
+                            <span class="nearby-place-copy">
+                                <span class="nearby-place-category">Pharmacy</span>
+                                <span class="nearby-place-name">Farmacia Stufan</span>
+                                <span class="nearby-place-distance">180 m · 2 min walk</span>
+                            </span>
+                            <span class="nearby-place-map-tag">On the map</span>
+                        </button>
+                        <p class="nearby-place-meta"><span>Open until 8:00 PM</span><span>English spoken</span></p>
+                    </article>
+                    <article class="nearby-place" data-place-id="restroom" data-category="restroom" data-open="true" data-accessible="true" data-distance="260 m · 4 min walk">
+                        <button class="nearby-place-select" type="button" data-place-select="restroom" aria-pressed="false" aria-label="Select public restroom at Piazza Sant'Antonio">
+                            <span class="nearby-place-badge" aria-hidden="true">WC</span>
+                            <span class="nearby-place-copy">
+                                <span class="nearby-place-category">Public restroom</span>
+                                <span class="nearby-place-name">Piazza Sant'Antonio</span>
+                                <span class="nearby-place-distance">260 m · 4 min walk</span>
+                            </span>
+                            <span class="nearby-place-map-tag">On the map</span>
+                        </button>
+                        <p class="nearby-place-meta"><span>Open until 10:00 PM</span><span>Accessible · €0.50</span></p>
+                    </article>
+                    <article class="nearby-place" data-place-id="atm" data-category="atm" data-open="true" data-accessible="false" data-distance="350 m · 5 min walk">
+                        <button class="nearby-place-select" type="button" data-place-select="atm" aria-pressed="false" aria-label="Select ATM at Piazza Sant'Antonio">
+                            <span class="nearby-place-badge" aria-hidden="true">ATM</span>
+                            <span class="nearby-place-copy">
+                                <span class="nearby-place-category">ATM</span>
+                                <span class="nearby-place-name">Piazza Sant'Antonio</span>
+                                <span class="nearby-place-distance">350 m · 5 min walk</span>
+                            </span>
+                            <span class="nearby-place-map-tag">On the map</span>
+                        </button>
+                        <p class="nearby-place-meta"><span>Available 24 hours</span><span>Cash withdrawals</span></p>
+                    </article>
+                    <article class="nearby-place" data-place-id="water" data-category="water" data-open="true" data-accessible="true" data-distance="420 m · 6 min walk">
+                        <button class="nearby-place-select" type="button" data-place-select="water" aria-pressed="false" aria-label="Select drinking water fountain on Via Rezia">
+                            <span class="nearby-place-badge" aria-hidden="true">~</span>
+                            <span class="nearby-place-copy">
+                                <span class="nearby-place-category">Drinking water</span>
+                                <span class="nearby-place-name">Fountain on Via Rezia</span>
+                                <span class="nearby-place-distance">420 m · 6 min walk</span>
+                            </span>
+                            <span class="nearby-place-map-tag">On the map</span>
+                        </button>
+                        <p class="nearby-place-meta"><span>Free refill</span><span>Open access</span></p>
+                    </article>
+                    <article class="nearby-place" data-place-id="wifi" data-category="wifi" data-open="false" data-accessible="true" data-distance="650 m · 9 min walk">
+                        <button class="nearby-place-select" type="button" data-place-select="wifi" aria-pressed="false" aria-label="Select Wi-Fi at the tourist information center">
+                            <span class="nearby-place-badge" aria-hidden="true">Wi</span>
+                            <span class="nearby-place-copy">
+                                <span class="nearby-place-category">Wi-Fi</span>
+                                <span class="nearby-place-name">Tourist information center</span>
+                                <span class="nearby-place-distance">650 m · 9 min walk</span>
+                            </span>
+                            <span class="nearby-place-map-tag">On the map</span>
+                        </button>
+                        <p class="nearby-place-meta"><span>Opens at 9:00 AM</span><span>Free public Wi-Fi</span></p>
+                    </article>
+                </div>
+                <p class="nearby-empty" id="nearbyEmpty" hidden>No nearby places match your search. Try another category or search term.</p>
+            </aside>
+
+            <section class="nearby-map-panel" aria-label="Map of nearby resources">
+                <div class="nearby-map" id="nearbyMap" data-zoom="1">
+                    <div class="map-surface" aria-hidden="true">
+                        <span class="map-block map-block-one"></span>
+                        <span class="map-block map-block-two"></span>
+                        <span class="map-block map-block-three"></span>
+                        <span class="map-block map-block-four"></span>
+                        <span class="map-block map-block-five"></span>
+                        <span class="map-block map-block-six"></span>
+                        <span class="map-block map-block-seven"></span>
+                        <span class="map-block map-block-eight"></span>
+                        <span class="map-block map-block-nine"></span>
+                        <span class="map-block map-block-ten"></span>
+                        <span class="map-park map-park-one"></span>
+                        <span class="map-park map-park-two"></span>
+                        <span class="map-water"></span>
+                        <span class="map-road map-road-one"></span>
+                        <span class="map-road map-road-two"></span>
+                        <span class="map-road map-road-three"></span>
+                        <span class="map-road map-road-four"></span>
+                        <span class="map-route"></span>
+                        <span class="map-label map-label-center">ORTISEI</span>
+                        <span class="map-label map-label-west">S. ANTONIO</span>
+                        <span class="map-label map-label-east">VIA REZIA</span>
+                    </div>
+                    <div class="map-top-controls">
+                        <span class="map-area-chip"><span aria-hidden="true">●</span> Near Ortisei, Italy</span>
+                        <button class="map-search-area" id="searchMapArea" type="button"><span aria-hidden="true">⌕</span> Search this area</button>
+                        <div class="map-style-toggle" role="group" aria-label="Map style">
+                            <button class="is-active" type="button" data-map-style="map" aria-pressed="true">Map</button>
+                            <button type="button" data-map-style="satellite" aria-pressed="false">Satellite</button>
+                        </div>
+                    </div>
+                    <div class="map-place-popover" id="selectedNearbyPlace" aria-live="polite">
+                        <span class="map-place-category" id="selectedPlaceCategory">Pharmacy</span>
+                        <strong id="selectedPlaceName">Farmacia Stufan</strong>
+                        <span class="map-place-details" id="selectedPlaceDetails">Open now · 180 m away</span>
+                        <a id="nearbyDirectionsLink" href="https://www.google.com/maps/search/?api=1&amp;query=Farmacia+Stufan+Ortisei+Italy" target="_blank" rel="noopener noreferrer"><span id="nearbyDirectionsText">Directions · 2 min walk</span> <span aria-hidden="true">↗</span></a>
+                    </div>
+                    <button class="map-marker is-selected" type="button" data-map-place data-place-select="pharmacy" aria-label="Select Farmacia Stufan on the map">+</button>
+                    <button class="map-marker map-marker-restroom" type="button" data-map-place data-place-select="restroom" aria-label="Select the public restroom on the map">WC</button>
+                    <button class="map-marker map-marker-atm" type="button" data-map-place data-place-select="atm" aria-label="Select the ATM on the map">$</button>
+                    <button class="map-marker map-marker-water" type="button" data-map-place data-place-select="water" aria-label="Select the drinking water fountain on the map">~</button>
+                    <button class="map-marker map-marker-wifi" type="button" data-map-place data-place-select="wifi" aria-label="Select the Wi-Fi location on the map">Wi</button>
+                    <div class="map-current-location"><span></span><strong>You are here</strong></div>
+                    <div class="map-zoom-controls" role="group" aria-label="Map zoom controls">
+                        <button type="button" data-zoom-change="1" aria-label="Zoom in">+</button>
+                        <button type="button" data-zoom-change="-1" aria-label="Zoom out">−</button>
+                    </div>
+                    <div class="map-footer"><span class="map-footer-dot"></span> Your trip location <span>·</span> Sample walking map</div>
+                </div>
+                <p class="nearby-map-note">Nearby places and walking distances are sample information for Ortisei.</p>
+            </section>
+        </div>
 
 <!--RESOURCE LIBRARY-->
         <section class="essentials-panel" aria-labelledby="resourceLibraryTitle">
             <div class="essentials-panel-heading">
                 <div>
                     <p class="eyebrow">Plan with confidence</p>
-                    <h2 id="resourceLibraryTitle">Travel resources</h2>
+                    <h2 id="resourceLibraryTitle">Official travel resources</h2>
                 </div>
                 <p class="essentials-note">Official U.S. travel resources</p>
             </div>

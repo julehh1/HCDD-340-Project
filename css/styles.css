@@ -1,8 +1,15 @@
+/* Use 50px page gutters, 24px top/card gaps, and an 8px eyebrow gap; compact these on mobile. */
 :root {
     --bg: #EFEFEF;
     --green-dark: #2f4a42;
     --green: #5d7b70;
-    --gap: 24px;
+    --page-gutter: 50px;
+    --page-top-gap: 24px;
+    --page-bottom-gap: 24px;
+    --card-gap: 24px;
+    --card-padding: 24px;
+    --eyebrow-gap: 8px;
+    --gap: var(--card-gap);
 }
 
 body {
@@ -15,7 +22,7 @@ body {
 section {
     background: white;
     border-radius: 24px;
-    padding: 24px;
+    padding: var(--card-padding);
     scroll-margin-top: 90px;
 }
 
@@ -30,8 +37,8 @@ header {
 .container {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: var(--gap);
-    padding: 1rem;
+    gap: var(--card-gap);
+    padding: var(--page-top-gap) var(--page-gutter) var(--page-bottom-gap);
     align-content: start;
 }
 
@@ -139,8 +146,20 @@ nav {
     letter-spacing: 1.5px;
 
     color: #728b83;
+    margin: 0 0 var(--eyebrow-gap);
+}
 
-    margin-bottom: 8px;
+.itinerary-eyebrow,
+.pick-label,
+.trip-label,
+.suggestion-label {
+    margin: 0 0 var(--eyebrow-gap);
+}
+
+.eyebrow + h1,
+.eyebrow + h2,
+.eyebrow + h3 {
+    margin-top: 0;
 }
 
 h1 {
@@ -171,7 +190,7 @@ small {
 @media (min-width: 768px) {
     .container {
         grid-template-columns: repeat(8, 1fr);
-        padding: 28px 50px 40px;
+        padding: var(--page-top-gap) var(--page-gutter) var(--page-bottom-gap);
     }
 }
 
@@ -180,13 +199,19 @@ small {
 @media (min-width: 1100px) {
     .container {
         grid-template-columns: repeat(12, minmax(0, 1fr));
-        column-gap: 24px;
-        row-gap: 24px;
-        padding: 28px 50px 40px;
+        column-gap: var(--card-gap);
+        row-gap: var(--card-gap);
+        padding: var(--page-top-gap) var(--page-gutter) var(--page-bottom-gap);
     }
 }
 
 @media (max-width: 767px) {
+    :root {
+        --page-gutter: 16px;
+        --card-gap: 16px;
+        --card-padding: 20px;
+    }
+
     nav {
         flex-wrap: wrap;
         gap: 8px;
