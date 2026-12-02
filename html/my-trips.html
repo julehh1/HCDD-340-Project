@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/trip-overview.css">
+    <link rel="manifest" href="../pwa-manifest.json">
+    <script src="../js/trip-overview.js" defer></script>
+    <title>My Trips | Via</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <nav>
+        <a class="logo" href="index.html">
+            <img src="../images/via-logo-transparent.png" alt="">
+            <span>Via</span>
+        </a>
+
+        <ul class="menu">
+            <li><a href="chat.html"><span>Chat</span></a></li>
+            <li><a href="my-trips.html" aria-current="page"><span>My Trips</span></a></li>
+            <li><a href="explore.html"><span>Explore</span></a></li>
+            <li><a href="profile.html"><span>Profile</span></a></li>
+        </ul>
+
+        <div class="plus-button">+</div>
+    </nav>
+
+    <main class="container trips-overview-page">
+        <header id="tripOverviewHeader">
+            <div>
+                <p class="eyebrow">Your journeys</p>
+                <h1>My Trips</h1>
+                <p>See what you’re planning, what’s booked, and what’s coming up.</p>
+            </div>
+            <a class="trip-plan-link" href="chat.html">Plan a trip <span aria-hidden="true">→</span></a>
+        </header>
+
+        <section class="trip-overview-stats" aria-label="Trip summary">
+            <div class="trip-overview-stat">
+                <span class="trip-stat-value" data-trip-count="all">1</span>
+                <span class="trip-stat-label">All trips</span>
+            </div>
+            <div class="trip-overview-stat">
+                <span class="trip-stat-value" data-trip-count="planning">0</span>
+                <span class="trip-stat-label">Planning</span>
+            </div>
+            <div class="trip-overview-stat">
+                <span class="trip-stat-value" data-trip-count="booked">1</span>
+                <span class="trip-stat-label">Booked</span>
+            </div>
+            <div class="trip-overview-stat">
+                <span class="trip-stat-value" data-trip-count="upcoming">1</span>
+                <span class="trip-stat-label">Upcoming</span>
+            </div>
+        </section>
+
+        <div class="trip-overview-toolbar">
+            <h2 id="tripListHeading">All trips</h2>
+            <div class="trip-overview-filters" role="group" aria-label="Filter trips by status">
+                <button type="button" data-trip-filter="all" aria-pressed="true">All trips</button>
+                <button type="button" data-trip-filter="planning" aria-pressed="false">Planning</button>
+                <button type="button" data-trip-filter="booked" aria-pressed="false">Booked</button>
+                <button type="button" data-trip-filter="upcoming" aria-pressed="false">Upcoming</button>
+            </div>
+        </div>
+
+        <div class="trip-overview-list" id="tripOverviewList" aria-live="polite">
+            <a class="trip-overview-card" href="trips.html" data-trip-status="booked upcoming">
+                <img class="trip-overview-image" src="../images/dolomites.png" alt="Mountain landscape in the Dolomites">
+                <div class="trip-overview-details">
+                    <div class="trip-overview-badges">
+                        <span class="trip-status-badge booked">Booked</span>
+                        <span class="trip-status-badge upcoming">Upcoming · 33 days</span>
+                    </div>
+                    <h2>Dolomites, trail by trail</h2>
+                    <p class="trip-overview-location">Ortisei, Italy</p>
+                    <div class="trip-overview-meta">
+                        <span>Jun 12–19</span>
+                        <span>7 days</span>
+                        <span>2 travelers</span>
+                    </div>
+                    <span class="trip-overview-view">View trip <span aria-hidden="true">→</span></span>
+                </div>
+            </a>
+        </div>
+
+        <section class="trip-overview-empty" id="tripOverviewEmpty" hidden>
+            <h2>No trips in this category yet</h2>
+            <p>Start planning your next getaway with Via and it’ll show up here.</p>
+            <a href="chat.html">Plan a trip <span aria-hidden="true">→</span></a>
+        </section>
+    </main>
+</body>
+
+</html>
