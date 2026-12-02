@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="stylesheet" href="../css/explore.css">
+    <script src="../js/explore.js" defer></script>
     <title>Explore</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,14 +39,45 @@
     
 <!--PAGE TITLE-->
 
-    <div class="container">
+    <main class="container explore-page">
+        <header class="explore-header">
+            <div>
+                <p class="eyebrow">Find your next favorite place</p>
+                <h1>Explore</h1>
+                <p>Fresh inspiration for wherever the road takes you.</p>
+            </div>
+        </header>
 
-    <header id="homeHeader">
+        <section class="explore-section booked-section" id="bookedRecommendations" hidden>
+            <div class="explore-section-heading">
                 <div>
-                    <p class="eyebrow">Your destination</p>
-                    <h1>Explore</h1>
+                    <h2>More to explore in the Dolomites</h2>
+                    <p class="explore-section-description" id="bookedDescription"></p>
                 </div>
-                <div class="avatar" aria-label="Profile"></div>
-            </header>
-    </div>
+            </div>
+            <div class="destination-grid" id="bookedDestinationGrid"></div>
+        </section>
+
+        <section class="explore-section">
+            <div class="explore-section-heading">
+                <div>
+                    <h2>Recommended destinations for you</h2>
+                    <p class="explore-section-description">Places worth dreaming about, from close-to-home escapes to far-flung adventures.</p>
+                </div>
+            </div>
+            <div class="destination-grid" id="recommendedDestinationGrid"></div>
+        </section>
+
+        <section class="explore-section liked-section" id="likedSection">
+            <div class="explore-section-heading">
+                <div>
+                    
+                    <h2>Liked destinations</h2>
+                    
+                </div>
+            </div>
+            <p class="liked-empty" id="likedEmpty">Like a destination to save it here.</p>
+            <div class="destination-grid" id="likedDestinationGrid" aria-live="polite"></div>
+        </section>
+    </main>
 
