@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/essentials.css">
+    <script src="../js/resources.js" defer></script>
+    <title>Find resources · Via</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!--NAVBAR-->
+
+    <nav>
+        <a class="logo" href="index.html">
+            <img src="../images/via-logo-transparent.png" alt=""><span>Via</span>
+        </a>
+        <ul class="menu">
+            <li><a href="chat.html"><span>Chat</span></a></li>
+            <li><a href="my-trips.html"><span>My Trips</span></a></li>
+            <li><a href="explore.html"><span>Explore</span></a></li>
+            <li><a href="profile.html"><span>Profile</span></a></li>
+        </ul>
+
+    </nav>
+
+
+
+<!--PAGE TITLE-->
+    <main class="container essentials-page">
+        <header class="essentials-header">
+            <p class="eyebrow">Travel toolkit</p>
+            <h1>Find resources</h1>
+            <p>Helpful starting points for getting ready and staying safe on your trip.</p>
+        </header>
+
+<!--RESOURCE LIBRARY-->
+        <section class="essentials-panel" aria-labelledby="resourceLibraryTitle">
+            <div class="essentials-panel-heading">
+                <div>
+                    <p class="eyebrow">Plan with confidence</p>
+                    <h2 id="resourceLibraryTitle">Travel resources</h2>
+                </div>
+                <p class="essentials-note">Official U.S. travel resources</p>
+            </div>
+
+<!--RESOURCE SEARCH-->
+            <label class="essentials-search" for="resourceSearch">
+                <span>Search resources</span>
+                <input id="resourceSearch" type="search" placeholder="Try “passport” or “health”">
+            </label>
+
+<!--RESOURCE FILTERS-->
+            <div class="resource-filters" role="group" aria-label="Filter travel resources">
+                <button class="resource-filter is-active" type="button" data-resource-filter="all" aria-pressed="true">All</button>
+                <button class="resource-filter" type="button" data-resource-filter="documents" aria-pressed="false">Documents</button>
+                <button class="resource-filter" type="button" data-resource-filter="safety" aria-pressed="false">Safety</button>
+                <button class="resource-filter" type="button" data-resource-filter="health" aria-pressed="false">Health</button>
+                <button class="resource-filter" type="button" data-resource-filter="airport" aria-pressed="false">Airport</button>
+            </div>
+            <p class="essentials-status" id="resourceStatus" role="status" aria-live="polite"></p>
+
+<!--RESOURCE CARDS-->
+            <div class="resource-grid" id="resourceGrid">
+                <article class="resource-card" data-category="documents">
+                    <p class="resource-category">Documents</p>
+                    <h3>Passport information</h3>
+                    <p>Review passport applications, renewals, and travel document guidance before you go.</p>
+                    <a href="https://travel.state.gov/content/travel/en/passports.html" target="_blank" rel="noopener noreferrer">Visit the U.S. passport site <span aria-hidden="true">↗</span></a>
+                </article>
+                <article class="resource-card" data-category="safety">
+                    <p class="resource-category">Safety</p>
+                    <h3>Travel advisories</h3>
+                    <p>Check current destination advisories and safety information from the U.S. Department of State.</p>
+                    <a href="https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories.html" target="_blank" rel="noopener noreferrer">Review travel advisories <span aria-hidden="true">↗</span></a>
+                </article>
+                <article class="resource-card" data-category="safety">
+                    <p class="resource-category">Safety</p>
+                    <h3>STEP traveler program</h3>
+                    <p>Learn about the Smart Traveler Enrollment Program for U.S. citizens traveling abroad.</p>
+                    <a href="https://step.state.gov/" target="_blank" rel="noopener noreferrer">Learn about STEP <span aria-hidden="true">↗</span></a>
+                </article>
+                <article class="resource-card" data-category="health">
+                    <p class="resource-category">Health</p>
+                    <h3>Travel health notices</h3>
+                    <p>Find destination-specific health advice and recommendations from the CDC.</p>
+                    <a href="https://wwwnc.cdc.gov/travel" target="_blank" rel="noopener noreferrer">Visit CDC Travelers’ Health <span aria-hidden="true">↗</span></a>
+                </article>
+                <article class="resource-card" data-category="airport">
+                    <p class="resource-category">Airport</p>
+                    <h3>Airport security</h3>
+                    <p>Check what you can bring and review security guidance before heading to the airport.</p>
+                    <a href="https://www.tsa.gov/travel" target="_blank" rel="noopener noreferrer">Visit TSA travel information <span aria-hidden="true">↗</span></a>
+                </article>
+                <article class="resource-card" data-category="safety">
+                    <p class="resource-category">Safety</p>
+                    <h3>Help while abroad</h3>
+                    <p>Keep official emergency and embassy guidance nearby while traveling internationally.</p>
+                    <a href="https://travel.state.gov/content/travel/en/international-travel/emergencies.html" target="_blank" rel="noopener noreferrer">Find emergency assistance <span aria-hidden="true">↗</span></a>
+                </article>
+            </div>
+
+
+<!--EMPTY STATE AND DISCLAIMER-->
+            <p class="essentials-empty" id="resourceEmpty" hidden>No resources match your search. Try another word or filter.</p>
+            <p class="essentials-disclaimer">Requirements can change. Confirm important details with official destination authorities and your airline.</p>
+        </section>
+
+    </main>
+    
+</body>
+</html>

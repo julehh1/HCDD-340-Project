@@ -7,7 +7,6 @@
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="stylesheet" href="../css/home.css">
     <link rel="stylesheet" href="../css/chat.css">
-    <link rel="manifest" href="../pwa-manifest.json">
     <script src="../js/chat.js" defer></script>
     <title>Chat</title>
 
@@ -17,6 +16,9 @@
 </head>
 
 <body class="chat-document">
+
+<!--NAVBAR-->
+
     <nav>
         <a class="logo" href="index.html">
             <img src="../images/via-logo-transparent.png" alt="">
@@ -30,11 +32,13 @@
             <li><a href="profile.html"><span>Profile</span></a></li>
         </ul>
 
-        <div class="plus-button">+</div>
     </nav>
+
+<!--CHAT CONVERSATION-->
 
     <main class="container chat-page">
         <section id="chatConversation" aria-label="Conversation with Via">
+            <!--CHAT HEADER-->
             <header class="chat-header">
                 <button class="chat-history-toggle" id="chatHistoryToggle" type="button" aria-controls="chatHistoryLayer" aria-expanded="false" aria-label="Open chat history">
                     <span class="chat-history-icon" aria-hidden="true"><span></span><span></span><span></span></span>
@@ -43,6 +47,7 @@
                 <h1>Via Chat</h1>
             </header>
 
+            <!--CHAT MESSAGES-->
             <div class="chat-thread" aria-live="polite" aria-label="Conversation messages" tabindex="0">
                 <div class="chat-date-divider"><span>Today</span></div>
 
@@ -87,6 +92,7 @@
                 </article>
             </div>
 
+            <!--CHAT COMPOSER-->
             <div class="chat-composer">
                 <div class="chat-prompts" aria-label="Suggested prompts">
                     <button type="button" data-prompt="Surprise me">Surprise me</button>
@@ -103,7 +109,9 @@
             </div>
         </section>
 
+        <!--CHAT SIDEBAR-->
         <aside class="chat-sidebar" aria-label="Trip details and recommendations">
+            <!--VIA'S PICK-->
             <section class="chat-pick-card" aria-label="Via's pick for you">
                 <div class="pick-overlay">
                     <div class="match-badge">84% match</div>
@@ -116,34 +124,62 @@
                 </div>
             </section>
 
-            <section class="chat-side-card" aria-labelledby="nearbyTitle">
+            <!--VIA RECOMMENDATIONS CAROUSEL-->
+            <section class="chat-side-card recommendation-card" aria-labelledby="recommendationTitle">
                 <header class="chat-side-heading">
                     <div>
-                        <p class="eyebrow">Made for your trip</p>
-                        <h2 id="nearbyTitle">Explore nearby</h2>
+                        <p class="eyebrow">Picked for you</p>
+                        <h2 id="recommendationTitle">Via recommends</h2>
                     </div>
-                    <a class="chat-see-all" href="explore.html">See all</a>
+                    <div class="recommendation-controls" aria-label="Recommended trip controls">
+                        <button id="previousRecommendation" type="button" aria-label="Previous recommended trip">‹</button>
+                        <span id="recommendationPosition" aria-live="polite">1 of 3</span>
+                        <button id="nextRecommendation" type="button" aria-label="Next recommended trip">›</button>
+                    </div>
                 </header>
-                <div class="chat-nearby-grid">
-                    <a href="explore.html" class="chat-nearby-card">
-                        <img src="../images/dolomites.png" alt="">
-                        <small class="chat-nearby-name">Sunrise at Seceda</small>
-                        <small>Val Gardena · Moderate</small>
-                    </a>
-                    <a href="explore.html" class="chat-nearby-card">
-                        <img src="../images/dolomites.png" alt="">
-                        <small class="chat-nearby-name">Lago di Braies loop</small>
-                        <small>Braies · Easy</small>
-                    </a>
-                    <a href="explore.html" class="chat-nearby-card">
-                        <img src="../images/dolomites.png" alt="">
-                        <small class="chat-nearby-name">Tre Cime circuit</small>
-                        <small>Auronzo · Iconic hike</small>
-                    </a>
+                <div class="recommendation-carousel" id="recommendedTrips" aria-live="polite">
+                    <article class="recommendation-slide" aria-label="Trip 1 of 3">
+                        <div class="recommendation-image" aria-hidden="true">
+                            <img src="../images/dolomites.png" alt="">
+                            <span class="recommendation-match">92% match</span>
+                        </div>
+                        <div class="recommendation-copy">
+                            <p class="eyebrow">Val Gardena · 5 days</p>
+                            <h3>Seceda ridge escape</h3>
+                            <p>Panoramic hikes, cozy rifugios, and relaxed village evenings.</p>
+                            <a class="recommendation-link" href="trips.html">Explore trip <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+                    <article class="recommendation-slide" aria-label="Trip 2 of 3" hidden>
+                        <div class="recommendation-image" aria-hidden="true">
+                            <img src="../images/dolomites.png" alt="">
+                            <span class="recommendation-match">88% match</span>
+                        </div>
+                        <div class="recommendation-copy">
+                            <p class="eyebrow">Lago di Braies · 4 days</p>
+                            <h3>Lake and meadow days</h3>
+                            <p>Easy lakeside walks, mountain views, and slow mornings.</p>
+                            <a class="recommendation-link" href="trips.html">Explore trip <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+                    <article class="recommendation-slide" aria-label="Trip 3 of 3" hidden>
+                        <div class="recommendation-image" aria-hidden="true">
+                            <img src="../images/dolomites.png" alt="">
+                            <span class="recommendation-match">85% match</span>
+                        </div>
+                        <div class="recommendation-copy">
+                            <p class="eyebrow">Tre Cime · 6 days</p>
+                            <h3>High-trail adventure</h3>
+                            <p>Iconic alpine routes balanced with restful evenings.</p>
+                            <a class="recommendation-link" href="trips.html">Explore trip <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
                 </div>
             </section>
         </aside>
     </main>
+
+<!--CHAT HISTORY DRAWER-->
 
     <div class="chat-history-layer" id="chatHistoryLayer" hidden>
         <button class="chat-history-backdrop" type="button" data-close-chat-history aria-label="Close chat history"></button>

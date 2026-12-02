@@ -7,7 +7,6 @@
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="stylesheet" href="../css/trips.css">
     <script src="../js/trip-itinerary.js" defer></script>
-    <link rel="manifest" href="../pwa-manifest.json" />
     <title>Trips</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,12 +32,12 @@
                 <li><a href="profile.html"><span>Profile</span></a></li>
             </ul>
 
-        <div class="plus-button">+</div>
     </nav>
 
 
 <div class="container trips-page">
 
+<!--PAGE TITLE-->
     <header id="tripsHeader">
         <div>
             <p class="eyebrow">Your Journeys</p>
@@ -49,7 +48,7 @@
 
 
 
-<!-- UPCOMING TRIP section -->
+<!--UPCOMING TRIP-->
 
     <section id="tripHero">
         <div class="trip-overlay">
@@ -66,7 +65,7 @@
     </section>
 
 
-<!-- YOUR TRIP ITINERARY section -->
+<!--TRIP ITINERARY-->
     
     <section id="tripItinerary">
 
@@ -79,7 +78,7 @@
         </div>
 
 
-<!-- DAY SELECTOR -->
+<!--DAY SELECTOR-->
 
         <div class="days" role="tablist" aria-label="Trip itinerary by day">
             <button class="day active" id="day1Tab" type="button" role="tab" aria-selected="true" aria-controls="dayItineraryPanel" tabindex="0" data-day="0">Day 1</button>
@@ -97,7 +96,7 @@
                 <h3 id="dayPlanTitle">Settle into the Dolomites</h3>
             </div>
 
-<!-- DAY 1 ACTIVITIES -->
+<!--ITINERARY ACTIVITIES-->
 
         <div class="itinerary-list" id="itineraryList" aria-live="polite">
 
@@ -138,6 +137,7 @@
 
         </div>
 
+        <!--ITINERARY ACTIONS-->
         <div class="itinerary-actions" aria-label="Itinerary actions">
             <button class="itinerary-action-button add-item-button" id="addItineraryItem" type="button">
                 <span aria-hidden="true">+</span>
@@ -149,6 +149,7 @@
         </div>
         <p class="itinerary-action-status" id="itineraryActionStatus" role="status" aria-live="polite"></p>
 
+        <!--VIA SUGGESTION-->
         <div class="via-suggestion" id="viaSuggestion" aria-live="polite" hidden>
             <p class="suggestion-label">VIA · SUGGESTION</p>
             <h3 id="daySuggestionTitle">Take some time to explore Ortisei before dinner.</h3>
@@ -159,7 +160,7 @@
             </div>
         </div>
 
-<!-- MAP PREVIEW section -->
+<!--MAP PREVIEW-->
 
         <div class="itinerary-map">
             <iframe
@@ -182,6 +183,7 @@
 
 </div>
 
+<!--ADD ITINERARY ITEM DIALOG-->
 <dialog class="itinerary-dialog" id="itineraryItemDialog" aria-labelledby="itineraryDialogTitle">
     <form id="itineraryItemForm">
         <div class="itinerary-dialog-header">

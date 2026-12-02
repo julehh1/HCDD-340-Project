@@ -6,7 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="stylesheet" href="../css/trip-overview.css">
-    <link rel="manifest" href="../pwa-manifest.json">
     <script src="../js/trip-overview.js" defer></script>
     <title>My Trips | Via</title>
 
@@ -16,6 +15,9 @@
 </head>
 
 <body>
+
+<!--NAVBAR-->
+
     <nav>
         <a class="logo" href="index.html">
             <img src="../images/via-logo-transparent.png" alt="">
@@ -29,9 +31,10 @@
             <li><a href="profile.html"><span>Profile</span></a></li>
         </ul>
 
-        <div class="plus-button">+</div>
+
     </nav>
 
+    <!--PAGE TITLE-->
     <main class="container trips-overview-page">
         <header id="tripOverviewHeader">
             <div>
@@ -42,6 +45,7 @@
             <a class="trip-plan-link" href="chat.html">Plan a trip <span aria-hidden="true">→</span></a>
         </header>
 
+        <!--TRIP SUMMARY-->
         <section class="trip-overview-stats" aria-label="Trip summary">
             <div class="trip-overview-stat">
                 <span class="trip-stat-value" data-trip-count="all">1</span>
@@ -61,6 +65,7 @@
             </div>
         </section>
 
+        <!--TRIP FILTERS-->
         <div class="trip-overview-toolbar">
             <h2 id="tripListHeading">All trips</h2>
             <div class="trip-overview-filters" role="group" aria-label="Filter trips by status">
@@ -71,6 +76,7 @@
             </div>
         </div>
 
+        <!--TRIP LIST-->
         <div class="trip-overview-list" id="tripOverviewList" aria-live="polite">
             <a class="trip-overview-card" href="trips.html" data-trip-status="booked upcoming">
                 <img class="trip-overview-image" src="../images/dolomites.png" alt="Mountain landscape in the Dolomites">
@@ -91,6 +97,7 @@
             </a>
         </div>
 
+        <!--EMPTY STATE-->
         <section class="trip-overview-empty" id="tripOverviewEmpty" hidden>
             <h2>No trips in this category yet</h2>
             <p>Start planning your next getaway with Via and it’ll show up here.</p>

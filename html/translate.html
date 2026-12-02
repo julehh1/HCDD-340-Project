@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/essentials.css">
+    <script src="../js/translate.js" defer></script>
+    <title>Translate · Via</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!--NAVBAR-->
+
+    <nav>
+        <a class="logo" href="index.html">
+            <img src="../images/via-logo-transparent.png" alt="">
+            <span>Via</span>
+        </a>
+        <ul class="menu">
+            <li><a href="chat.html"><span>Chat</span></a></li>
+            <li><a href="my-trips.html"><span>My Trips</span></a></li>
+            <li><a href="explore.html"><span>Explore</span></a></li>
+            <li><a href="profile.html"><span>Profile</span></a></li>
+        </ul>
+
+    </nav>
+
+    <!--PAGE TITLE-->
+    <main class="container essentials-page">
+        <header class="essentials-header">
+            <p class="eyebrow">Travel toolkit</p>
+            <h1>Translate</h1>
+            <p>Quick phrases for getting around, ordering a meal, and asking for help.</p>
+        </header>
+
+        <!--TRANSLATOR-->
+        <section class="essentials-panel" aria-labelledby="translatorTitle">
+            <div class="essentials-panel-heading">
+                <div>
+                    <p class="eyebrow">Phrasebook</p>
+                    <h2 id="translatorTitle">Translate a travel phrase</h2>
+                </div>
+                <p class="essentials-note">Works offline with the phrases below</p>
+            </div>
+
+            <form id="translationForm">
+                <!--LANGUAGE SELECTORS-->
+                <div class="language-row">
+                    <label class="essentials-field" for="sourceLanguage">
+                        From
+                        <select id="sourceLanguage" name="sourceLanguage">
+                            <option value="en">English</option>
+                            <option value="it">Italian</option>
+                            <option value="es">Spanish</option>
+                            <option value="fr">French</option>
+                            <option value="de">German</option>
+                        </select>
+                    </label>
+                    <button class="language-swap" id="swapLanguages" type="button" aria-label="Swap languages">⇄</button>
+                    <label class="essentials-field" for="targetLanguage">
+                        To
+                        <select id="targetLanguage" name="targetLanguage">
+                            <option value="it">Italian</option>
+                            <option value="en">English</option>
+                            <option value="es">Spanish</option>
+                            <option value="fr">French</option>
+                            <option value="de">German</option>
+                        </select>
+                    </label>
+                </div>
+
+                <!--PHRASE INPUT-->
+                <label class="essentials-field" for="sourceText">
+                    Your phrase
+                    <textarea id="sourceText" name="sourceText" rows="3" placeholder="Type a phrase or choose one below" required></textarea>
+                </label>
+                <button class="essentials-primary-button" type="submit">Translate phrase <span aria-hidden="true">→</span></button>
+            </form>
+
+            <!--TRANSLATION RESULT-->
+            <div class="translation-result-card" aria-live="polite">
+                <p class="resource-category">Translation</p>
+                <p class="translation-result" id="translationOutput">Your translation will appear here.</p>
+            </div>
+            <p class="essentials-status" id="translationStatus" role="status" aria-live="polite"></p>
+
+            <!--PHRASEBOOK-->
+            <div class="phrasebook">
+                <div class="phrasebook-heading">
+                    <h3>Useful travel phrases</h3>
+                    <p>Select a phrase to translate it.</p>
+                </div>
+                <div class="phrase-chips">
+                    <button type="button" data-phrase="Hello">Hello</button>
+                    <button type="button" data-phrase="Please">Please</button>
+                    <button type="button" data-phrase="Thank you">Thank you</button>
+                    <button type="button" data-phrase="Where is the bathroom?">Where is the bathroom?</button>
+                    <button type="button" data-phrase="How much does this cost?">How much does this cost?</button>
+                    <button type="button" data-phrase="I need help.">I need help.</button>
+                    <button type="button" data-phrase="I have a reservation.">I have a reservation.</button>
+                    <button type="button" data-phrase="Where is the train station?">Where is the train station?</button>
+                </div>
+            </div>
+            <p class="essentials-disclaimer">This demo translates the listed phrases in English, Italian, Spanish, French, and German. Other text is not sent to an online service.</p>
+        </section>
+    </main>
+</body>
+</html>

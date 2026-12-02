@@ -93,23 +93,50 @@
 /* ------------------TRAVEL ESSENTIALS card---------------------- */
 
 .tiles {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
-
     padding: 0;
-
     list-style: none;
+    margin: 20px 0 0;
+}
 
-    margin-top: 20px;
+.tiles li {
+    min-width: 0;
+}
+
+.essential-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: #1e3627;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
 }
 
 .tile {
     width: 80px;
-    height: 80px;
-
+    max-width: 100%;
+    aspect-ratio: 1;
+    border: 1px dashed #b9c9c0;
     border-radius: 18px;
-
     background: #dce6e6;
+    transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.essential-link:hover .tile,
+.essential-link:focus-visible .tile {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(47, 74, 66, 0.14);
+}
+
+.essential-link:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 4px;
+    border-radius: 8px;
 }
 
 .cream {
@@ -124,41 +151,10 @@
     background: #e6e0f2;
 }
 
-.tiles p {
-    font-size: 13px;
-    color: #1e3627;
-    margin-bottom: 16px;
-}
-
-.translation-select {
-    width: 50%;
-    padding: 100px;
-    border-radius: 10px;
-    border: 1px solid #d9dedc;
-    background: #ffffff;
-
-    font-family: inherit;
-    font-size: 14px;
-    color: #333;
-}
-.translation-result {
-    width: 50%;
-    padding: 100px;
-    border-radius: 10px;
-    border: 1px solid #d9dedc;
-    background: #ffffff;
-
-    font-family: inherit;
-    font-size: 14px;
-    color: #333;
-}
-
-
-
 /* ------------------VIA AI suggestion card---------------------- */
 
 .via-suggestion {
-    margin-top: 24px;
+    margin-top: 0;
     padding: 24px;
 
     background: #58796f;
@@ -195,16 +191,6 @@
     text-decoration: none;
 }
 
-.via-suggestion {
-    margin-top: 0;
-    padding: 24px;
-
-    background: #58796f;
-    color: white;
-
-    border-radius: 22px;
-}
-
 /*MOBILE*/
 
 #homeHeader         {grid-column: 1 / -1;}
@@ -213,16 +199,6 @@
 #homeExplore        {grid-column: 1 / -1;}
 #homeEssentials     {grid-column: 1 / -1;}
 #homeNotice         {grid-column: 1 / -1;}
-
-/*Tablet*/
-@media (min-width: 810px) {
-    #homeHeader      {grid-column: 1 / -1;}
-    #homeChat        {grid-column: 1 / -1;}
-    #homePick        {grid-column: 1 / -1;}
-    #homeNotice      {grid-column: 1 / -1;}
-    #homeExplore     {grid-column: 1 / -1;}
-    #homeEssentials  {grid-column: 1 / -1;}
-}
 
 /*Computer*/
 @media (min-width: 1100px) {
@@ -233,4 +209,10 @@
     #homePick       {grid-column: 8 / -1; grid-row: 2;}
     #homeExplore    {grid-column: 8 / -1; grid-row: 3;}
     #homeNotice     {grid-column: 8 / -1; grid-row: 4;}
+}
+
+@media (max-width: 599px) {
+    .tiles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }

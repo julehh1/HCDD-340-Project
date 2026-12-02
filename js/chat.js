@@ -39,10 +39,7 @@ const createInitialSession = () => ({
     title: "Dolomites PTO trip",
     createdAt: Date.now(),
     updatedAt: Date.now(),
-    messages: initialMessages.map((message) => ({
-        ...message,
-        offers: message.offers ? message.offers.map((offer) => ({ ...offer })) : undefined
-    }))
+    messages: initialMessages.slice()
 });
 
 const setHistoryStatus = (message) => {
@@ -98,12 +95,11 @@ const loadHistory = () => {
     }
 };
 
-let storedHistory = null;
 let sessions = [];
 let activeSessionId = "";
 
 if (chatConversation) {
-    storedHistory = loadHistory();
+    const storedHistory = loadHistory();
     sessions = storedHistory ? storedHistory.sessions : [createInitialSession()];
     activeSessionId = storedHistory && sessions.some((session) => session.id === storedHistory.activeSessionId)
         ? storedHistory.activeSessionId
@@ -220,11 +216,6 @@ const renderSession = (session) => {
     session.messages.forEach((message) => {
         chatThread.append(createMessageElement(message));
     });
-
-    const threadOverflow = window.getComputedStyle(chatThread).overflowY;
-    if (threadOverflow === "auto" || threadOverflow === "scroll") {
-        chatThread.scrollTop = chatThread.scrollHeight;
-    }
 };
 
 const renderHistoryList = () => {
@@ -338,6 +329,7 @@ if (chatConversation) {
         saveHistory();
     }
     renderSession(getActiveSession());
+    scrollToLatestMessage();
     renderHistoryList();
 
     historyToggle.addEventListener("click", () => {
@@ -394,3 +386,26 @@ promptButtons.forEach((button) => {
         sendMessage(button.dataset.prompt);
     });
 });
+
+const recommendationSlides = document.querySelectorAll(".recommendation-slide");
+if (recommendationSlides.length) {
+    const recommendationPosition = document.querySelector("#recommendationPosition");
+    const previousRecommendation = document.querySelector("#previousRecommendation");
+    const nextRecommendation = document.querySelector("#nextRecommendation");
+    let activeRecommendation = 0;
+
+    const showRecommendation = (index) => {
+        activeRecommendation = (index + recommendationSlides.length) % recommendationSlides.length;
+        recommendationSlides.forEach((slide, slideIndex) => {
+            slide.hidden = slideIndex !== activeRecommendation;
+        });
+        recommendationPosition.textContent = `${activeRecommendation + 1} of ${recommendationSlides.length}`;
+    };
+
+    previousRecommendation.addEventListener("click", () => {
+        showRecommendation(activeRecommendation - 1);
+    });
+    nextRecommendation.addEventListener("click", () => {
+        showRecommendation(activeRecommendation + 1);
+    });
+}

@@ -696,11 +696,6 @@
         line-height: 1.5;
     }
 
-    .via-suggestion .trip-button {
-        width: 100%;
-        text-align: center;
-        box-sizing: border-box;
-    }
 }
 
 @media (max-width: 599px) {
