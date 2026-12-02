@@ -63,6 +63,7 @@ nav {
     font-size: 28px;
     font-weight: 600;
     color: #2f4a42;
+    text-decoration: none;
 }
 
 
@@ -85,15 +86,19 @@ nav {
 
 
 .menu a { /*navbar button*/
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+}
+
+.menu a::before {
+    content: "";
     width: 50px;
     height: 50px;
-
     background: #EFEFEF;
     border-radius: 16px;
-
-    display: block;
-
-    text-decoration: none;
 }
 
 
@@ -109,6 +114,10 @@ nav {
 }
 
 .menu a:hover {
+    color: #728b83;
+}
+
+.menu a:hover::before {
     background: rgba(158, 212, 158, 0.5);
 }
 

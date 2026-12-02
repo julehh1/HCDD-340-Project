@@ -1,0 +1,3 @@
+.chat-page #homeChat {
+    grid-column: 1 / -1;
+}
