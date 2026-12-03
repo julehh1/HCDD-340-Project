@@ -1,4 +1,4 @@
-/* LAYOUT */
+/* -------------------------CHAT WINDOW------------------------- */
 #chatConversation {
     grid-column: 1 / -1;
     display: flex;
@@ -6,7 +6,7 @@
     gap: var(--card-gap);
     min-width: 0;
     box-sizing: border-box;
-    padding: var(--card-padding) max(var(--card-padding), var(--page-gutter));
+    padding: var(--card-padding) var(--page-gutter);
     border: 0;
     border-radius: 0;
     color: var(--green-dark);
@@ -22,7 +22,7 @@
     padding: 0;
 }
 
-/* HOME CHAT PREVIEW */
+/* -------------------------HOME CHAT PREVIEW------------------------- */
 #homeChat {
     display: flex;
     flex-direction: column;
@@ -38,7 +38,7 @@
     background: #56766d;
 }
 
-/* MESSAGE THREAD */
+/* --------------------------CONVERSATION MESSAGES------------------------- */
 .chat-header {
     align-items: center;
     padding-bottom: 12px;
@@ -133,7 +133,7 @@ html.chat-document::-webkit-scrollbar,
 
 .chat-message-body {
     gap: 8px;
-    max-width: min(100%, 600px);
+    max-width: 600px;
 }
 
 .chat-message.user .chat-message-body {
@@ -186,7 +186,7 @@ html.chat-document::-webkit-scrollbar,
     color: #728b83;
 }
 
-/* FLIGHT AND STAY OFFERS */
+/* -------------------------RECOMMENDED TRAVEL OFFERS */
 .chat-offers {
     display: grid;
     gap: 8px;
@@ -195,6 +195,7 @@ html.chat-document::-webkit-scrollbar,
     border: 1px solid #dce5df;
     border-radius: 16px;
     background: #fff;
+    color: var(--green-dark);
     box-shadow: 0 4px 12px rgba(47, 74, 66, 0.08);
 }
 
@@ -217,16 +218,10 @@ html.chat-document::-webkit-scrollbar,
     background: #f8faf9;
 }
 
-.chat-offers .chat-offer-details,
-.chat-offers .chat-offer strong {
-    color: var(--green-dark);
-}
-
 .chat-offer-icon,
 .chat-attach,
 .chat-send,
-.chat-history-close,
-.recommendation-controls button {
+.chat-history-close {
     display: grid;
     place-items: center;
 }
@@ -265,7 +260,7 @@ html.chat-document::-webkit-scrollbar,
     font-size: 15px;
 }
 
-/* COMPOSER */
+/* MESSAGE COMPOSER */
 .chat-composer {
     position: sticky;
     bottom: 0;
@@ -368,7 +363,7 @@ html.chat-document::-webkit-scrollbar,
     color: #728b83;
 }
 
-/* CHAT HISTORY DRAWER */
+/* -------------------------CHAT HISTORY */
 .chat-history-toggle {
     display: inline-flex;
     align-items: center;
@@ -389,7 +384,8 @@ html.chat-document::-webkit-scrollbar,
 }
 
 .chat-history-icon {
-    display: grid;
+    display: flex;
+    flex-direction: column;
     gap: 3px;
     width: 16px;
 }
@@ -420,7 +416,8 @@ html.chat-document::-webkit-scrollbar,
     display: flex;
     flex-direction: column;
     gap: 16px;
-    width: min(320px, 88vw);
+    width: 320px;
+    max-width: 88vw;
     height: 100%;
     box-sizing: border-box;
     padding: 24px;
@@ -484,8 +481,8 @@ html.chat-document::-webkit-scrollbar,
 }
 
 .chat-history-list {
-    display: grid;
-    align-content: start;
+    display: flex;
+    flex-direction: column;
     gap: 6px;
     flex: 1;
     min-height: 0;
@@ -547,7 +544,7 @@ html.chat-document::-webkit-scrollbar,
     }
 }
 
-/* HOME CHAT SCROLLING */
+/* -------------------------HOME CHAT PREVIEW------------------------- */
 #homeChat .chat-composer {
     position: static;
     flex-shrink: 0;
@@ -568,152 +565,23 @@ html.chat-document::-webkit-scrollbar,
 }
 
 @media (max-width: 767px) {
+    #chatConversation {
+        padding: var(--card-padding);
+    }
+
     #homeChat {
         height: 740px;
     }
 }
 
-/* SIDEBAR AND RECOMMENDATIONS */
+/* -------------------------VIA'S PICK FOR YOU------------------------- */
 .chat-sidebar {
-    display: grid;
     grid-column: 1 / -1;
-    align-content: start;
-    gap: var(--card-gap);
     min-width: 0;
     box-sizing: border-box;
     padding: var(--page-top-gap) var(--page-gutter);
 }
 
-.chat-side-card {
-    min-width: 0;
-    padding: 12px;
-    border: 1px solid #e1e9e4;
-    box-shadow: 0 6px 20px rgba(47, 74, 66, 0.05);
-}
-
-.chat-side-heading {
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 8px;
-}
-
-.chat-side-heading h2 {
-    margin-top: 0;
-    margin-bottom: 0;
-}
-
-.chat-side-heading .eyebrow {
-    margin: 0 0 var(--eyebrow-gap);
-}
-
-.recommendation-carousel {
-    display: grid;
-    min-width: 0;
-}
-
-.recommendation-slide {
-    display: grid;
-    grid-template-columns: 108px minmax(0, 1fr);
-    align-items: start;
-    gap: 12px;
-    min-width: 0;
-}
-
-.recommendation-image {
-    position: relative;
-    display: block;
-    width: 108px;
-    height: 132px;
-    overflow: hidden;
-    border-radius: 14px;
-}
-
-.recommendation-image img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.recommendation-match {
-    position: absolute;
-    right: 6px;
-    bottom: 6px;
-    padding: 4px 7px;
-    border-radius: 999px;
-    background: white;
-    color: var(--green-dark);
-    font-size: 10px;
-    font-weight: 700;
-}
-
-.recommendation-copy {
-    min-width: 0;
-}
-
-.recommendation-copy .eyebrow {
-    margin: 0 0 var(--eyebrow-gap);
-    font-size: 10px;
-    letter-spacing: 0.7px;
-}
-
-.recommendation-copy h3 {
-    margin: 0 0 6px;
-    font-size: 15px;
-    line-height: 1.35;
-}
-
-.recommendation-copy p:not(.eyebrow) {
-    margin: 0 0 8px;
-    color: #728b83;
-    font-size: 12px;
-    line-height: 1.45;
-}
-
-.recommendation-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    color: #c76a53;
-    font-size: 12px;
-    font-weight: 700;
-    text-decoration: none;
-}
-
-.recommendation-controls {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    color: #728b83;
-    font-size: 11px;
-    white-space: nowrap;
-}
-
-.recommendation-controls button {
-    width: 30px;
-    height: 30px;
-    padding: 0;
-    border: 1px solid #d9e3de;
-    border-radius: 50%;
-    background: white;
-    color: var(--green-dark);
-    font: inherit;
-    font-size: 20px;
-    line-height: 1;
-    cursor: pointer;
-}
-
-.recommendation-controls button:hover {
-    background: #f1f6f3;
-}
-
-.recommendation-controls button:focus-visible,
-.recommendation-link:focus-visible {
-    outline: 2px solid var(--green);
-    outline-offset: 3px;
-}
-
-/* VIA'S PICK FOR YOU */
 .chat-pick-card {
     padding: 0;
     min-height: 300px;
@@ -728,7 +596,7 @@ html.chat-document::-webkit-scrollbar,
     box-sizing: border-box;
 }
 
-/* RESPONSIVE LAYOUT */
+/* CHAT PAGE */
 @media (min-width: 900px) {
     .chat-sidebar {
         grid-column: span 3;
@@ -787,21 +655,8 @@ html.chat-document::-webkit-scrollbar,
     }
 
     .chat-sidebar {
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: auto auto;
-        align-self: stretch;
         height: 100%;
         min-height: 0;
-    }
-
-    .chat-pick-card {
-        grid-column: 1;
-        grid-row: 1;
-    }
-
-    .chat-side-card {
-        grid-column: 1;
-        grid-row: 2;
     }
 
     .chat-pick-card .pick-overlay {

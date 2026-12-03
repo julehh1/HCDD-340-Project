@@ -42,26 +42,61 @@
 <!--NEARBY RESOURCE SEARCH-->
         <section class="nearby-panel" aria-label="Nearby places">
             <div class="nearby-toolbar">
-                <label class="nearby-search" for="nearbySearch">
-                    Search nearby places
-                    <input id="nearbySearch" type="search" placeholder="Try pharmacy or ATM">
-                </label>
+                
+                <div class="nearby-search-row">
+                    <label class="nearby-search" for="nearbySearch">
+
+                        <svg class="nearby-search-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="10.8" cy="10.8" r="6.3"></circle>
+                            <path d="m15.5 15.5 5 5"></path>
+                        </svg>
+
+                        <input id="nearbySearch" type="search" aria-label="Search nearby places" placeholder="Search pharmacies, restrooms, ATMs...">
+                    </label>
+
+                    <button class="nearby-location-button" type="button">
+                        <img src="../images/target.png" alt="">
+                        <span>Use my location</span>
+                    </button>
+
+                    <button class="nearby-filter-toggle" id="nearbyFilterToggle" type="button" aria-controls="nearbyCategoryFilters" aria-expanded="true">
+                        <img src="../images/filter.png" alt="">
+                        <span>Filters</span>
+                    </button>
+
+                    <p class="nearby-location-status">Location updated just now</p>
+                </div>
 
 <!--NEARBY RESOURCE CATEGORIES-->
-                <label class="nearby-category-control" for="nearbyCategory">
-                    Category
-                    <select id="nearbyCategory">
-                        <option value="all">All places</option>
-                        <option value="pharmacy">Pharmacies</option>
-                        <option value="restroom">Restrooms</option>
-                        <option value="atm">ATMs</option>
-                        <option value="water">Drinking water</option>
-                        <option value="wifi">Wi-Fi</option>
-                    </select>
-                </label>
+                <div class="nearby-category-filters" id="nearbyCategoryFilters" role="group" aria-label="Filter nearby places">
+                    <button class="nearby-category-filter is-active" type="button" data-nearby-category="all" aria-pressed="true">
+                        <img src="../images/grid.png" alt="">
+                        <span>All essentials</span>
+                    </button>
+                    <button class="nearby-category-filter" type="button" data-nearby-category="restroom" aria-pressed="false">
+                        <img src="../images/Public%20restroom.png" alt="">
+                        <span>Restrooms</span>
+                    </button>
+                    <button class="nearby-category-filter" type="button" data-nearby-category="pharmacy" aria-pressed="false">
+                        <img src="../images/Pharmacy.png" alt="">
+                        <span>Pharmacies</span>
+                    </button>
+                    <button class="nearby-category-filter" type="button" data-nearby-category="atm" aria-pressed="false">
+                        <img src="../images/ATM.png" alt="">
+                        <span>ATMs</span>
+                    </button>
+                    <button class="nearby-category-filter" type="button" data-nearby-category="water" aria-pressed="false">
+                        <img src="../images/Water.png" alt="">
+                        <span>Drinking water</span>
+                    </button>
+                    <button class="nearby-category-filter" type="button" data-nearby-category="wifi" aria-pressed="false">
+                        <img src="../images/WIFI.png" alt="">
+                        <span>Wi-Fi</span>
+                    </button>
+                </div>
 
                 <p class="nearby-result-count" id="nearbyResultCount" role="status" aria-live="polite">
-                    5 places near Ortisei
+                    5 places within a 20-minute walk
                 </p>
             </div>
 
@@ -69,7 +104,10 @@
             <div class="nearby-layout">
                 <div class="nearby-resource-list" id="nearbyResourceList">
                     <article class="nearby-place" data-category="pharmacy">
-                        <div>
+                        <div class="nearby-place-icon" aria-hidden="true">
+                            <img src="../images/Pharmacy.png" alt="">
+                        </div>
+                        <div class="nearby-place-content">
                             <p class="nearby-place-category">Pharmacy</p>
                             <h2>Farmacia Stufan</h2>
                             <p class="nearby-place-details">Open until 8:00 PM · 180 m away</p>
@@ -78,7 +116,10 @@
                     </article>
 
                     <article class="nearby-place" data-category="restroom">
-                        <div>
+                        <div class="nearby-place-icon" aria-hidden="true">
+                            <img src="../images/Public%20restroom.png" alt="">
+                        </div>
+                        <div class="nearby-place-content">
                             <p class="nearby-place-category">Public restroom</p>
                             <h2>Piazza Sant'Antonio</h2>
                             <p class="nearby-place-details">Accessible · Open until 10:00 PM · 260 m away</p>
@@ -87,7 +128,10 @@
                     </article>
 
                     <article class="nearby-place" data-category="atm">
-                        <div>
+                        <div class="nearby-place-icon" aria-hidden="true">
+                            <img src="../images/ATM.png" alt="">
+                        </div>
+                        <div class="nearby-place-content">
                             <p class="nearby-place-category">ATM</p>
                             <h2>Piazza Sant'Antonio</h2>
                             <p class="nearby-place-details">Open 24 hours · 350 m away</p>
@@ -96,7 +140,10 @@
                     </article>
 
                     <article class="nearby-place" data-category="water">
-                        <div>
+                        <div class="nearby-place-icon" aria-hidden="true">
+                            <img src="../images/Water.png" alt="">
+                        </div>
+                        <div class="nearby-place-content">
                             <p class="nearby-place-category">Drinking water</p>
                             <h2>Fountain on Via Rezia</h2>
                             <p class="nearby-place-details">Free refill · 420 m away</p>
@@ -105,7 +152,10 @@
                     </article>
 
                     <article class="nearby-place" data-category="wifi">
-                        <div>
+                        <div class="nearby-place-icon" aria-hidden="true">
+                            <img src="../images/WIFI.png" alt="">
+                        </div>
+                        <div class="nearby-place-content">
                             <p class="nearby-place-category">Wi-Fi</p>
                             <h2>Tourist information center</h2>
                             <p class="nearby-place-details">Opens at 9:00 AM · 650 m away</p>

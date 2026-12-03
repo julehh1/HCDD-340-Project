@@ -91,24 +91,62 @@
             </div>
             <p class="essentials-status" id="translationStatus" role="status" aria-live="polite"></p>
 
-            <!--PHRASEBOOK-->
-            <div class="phrasebook">
-                <div class="phrasebook-heading">
-                    <h3>Useful travel phrases</h3>
-                    <p>Select a phrase to translate it.</p>
-                </div>
-                <div class="phrase-chips">
-                    <button type="button" data-phrase="Hello">Hello</button>
-                    <button type="button" data-phrase="Please">Please</button>
-                    <button type="button" data-phrase="Thank you">Thank you</button>
-                    <button type="button" data-phrase="Where is the bathroom?">Where is the bathroom?</button>
-                    <button type="button" data-phrase="How much does this cost?">How much does this cost?</button>
-                    <button type="button" data-phrase="I need help.">I need help.</button>
-                    <button type="button" data-phrase="I have a reservation.">I have a reservation.</button>
-                    <button type="button" data-phrase="Where is the train station?">Where is the train station?</button>
+            
+
+        <!--CAMERA TRANSLATION-->
+        <section class="essentials-panel translation-camera-feature" aria-labelledby="cameraTranslationTitle">
+            <div class="translation-camera-copy">
+                <p class="eyebrow">Camera translation</p>
+                <h2 id="cameraTranslationTitle">Understand what you see</h2>
+                <p class="translation-camera-intro">Point Via's camera at foreign text and see its translation layered over the original in real time, helping you navigate unfamiliar places with confidence.</p>
+                
+                <div class="translation-camera-points">
+                    
+                    <div class="translation-camera-point">
+                        <span class="translation-camera-number" aria-hidden="true">01</span>
+                        <p><strong>See it in context</strong><span>Translated words stay with the original text.</span></p>
+                    </div>
+
+                    <div class="translation-camera-point">
+                        <span class="translation-camera-number" aria-hidden="true">02</span>
+                        <p><strong>Made for getting around</strong><span>Read menus, street signs, and transit information.</span></p>
+                    </div>
+
                 </div>
             </div>
-            <p class="essentials-disclaimer">This demo translates the listed phrases in English, Italian, Spanish, French, and German. Other text is not sent to an online service.</p>
+            <div class="translation-camera-preview">
+
+                <div class="translation-camera-preview-header">
+                    <span>CAMERA PREVIEW</span>
+                    <span class="translation-camera-indicator" id="translationCameraState">OFF</span>
+                </div>
+
+                <div class="translation-camera-scene" id="translationCameraScene">
+                    <video class="translation-camera-video" id="translationCameraVideo" autoplay playsinline muted hidden></video>
+                    <div class="translation-camera-prompt" id="translationCameraPrompt">
+                        <div class="translation-camera-icon" aria-hidden="true">
+                            
+                            <!-- Camera icon SVG -->
+                            <svg viewBox="0 0 24 24">
+                                <path d="M4 7.5h3l1.5-2h7l1.5 2h3v11H4z"></path>
+                                <circle cx="12" cy="13" r="3"></circle>
+                            </svg>
+
+                        </div>
+
+                        <h3>Enable your camera</h3>
+                        <p>Turn on camera access to see the preview.</p>
+                        
+                        <button class="translation-camera-enable" id="enableTranslationCamera" type="button">Enable camera</button>
+                    </div>
+                </div>
+
+                <div class="translation-camera-footer">
+                    <p id="translationCameraStatus" role="status" aria-live="polite">Your camera is off until you enable it.</p>
+                    <button class="translation-camera-disable" id="disableTranslationCamera" type="button" hidden>Turn off</button>
+                </div>
+
+            </div>
         </section>
     </main>
 </body>

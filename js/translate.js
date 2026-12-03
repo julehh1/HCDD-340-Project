@@ -67,3 +67,79 @@ document.querySelectorAll("[data-phrase]").forEach((phraseButton) => {
         sourceText.focus();
     });
 });
+
+const translationCameraPreview = document.querySelector(".translation-camera-preview");
+const translationCameraVideo = document.querySelector("#translationCameraVideo");
+const translationCameraPrompt = document.querySelector("#translationCameraPrompt");
+const enableTranslationCamera = document.querySelector("#enableTranslationCamera");
+const disableTranslationCamera = document.querySelector("#disableTranslationCamera");
+const translationCameraStatus = document.querySelector("#translationCameraStatus");
+const translationCameraState = document.querySelector("#translationCameraState");
+let translationCameraStream = null;
+
+const stopTranslationCamera = (statusMessage) => {
+    if (translationCameraStream) {
+        translationCameraStream.getTracks().forEach((track) => track.stop());
+        translationCameraStream = null;
+    }
+
+    translationCameraVideo.srcObject = null;
+    translationCameraVideo.hidden = true;
+    translationCameraPrompt.hidden = false;
+    enableTranslationCamera.hidden = false;
+    disableTranslationCamera.hidden = true;
+    translationCameraPreview.classList.remove("is-active");
+    translationCameraState.textContent = "OFF";
+    if (statusMessage) {
+        translationCameraStatus.textContent = statusMessage;
+    }
+};
+
+enableTranslationCamera.addEventListener("click", async () => {
+    if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function") {
+        translationCameraStatus.textContent = "Camera access needs a secure connection. Open this page on localhost or HTTPS.";
+        return;
+    }
+
+    enableTranslationCamera.disabled = true;
+    translationCameraStatus.textContent = "Waiting for camera permission...";
+
+    try {
+        translationCameraStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: { ideal: "environment" } },
+            audio: false
+        });
+        translationCameraVideo.srcObject = translationCameraStream;
+        translationCameraVideo.hidden = false;
+        await translationCameraVideo.play();
+        translationCameraPrompt.hidden = true;
+        enableTranslationCamera.hidden = true;
+        disableTranslationCamera.hidden = false;
+        translationCameraPreview.classList.add("is-active");
+        translationCameraState.textContent = "ON";
+        translationCameraStatus.textContent = "Preview is active. Live translation is not available in this demo.";
+    } catch (error) {
+        stopTranslationCamera("");
+        const cameraErrors = {
+            NotAllowedError: "Camera permission is needed to show the preview. Check your browser settings and try again.",
+            PermissionDeniedError: "Camera permission is needed to show the preview. Check your browser settings and try again.",
+            NotFoundError: "No camera was found on this device.",
+            NotReadableError: "The camera is already in use by another app."
+        };
+        translationCameraStatus.textContent =
+            cameraErrors[error.name] || "Camera preview could not start. Check camera permissions and try again.";
+        if (!cameraErrors[error.name]) {
+            console.error("Could not start camera preview:", error);
+        }
+    } finally {
+        enableTranslationCamera.disabled = false;
+    }
+});
+
+disableTranslationCamera.addEventListener("click", () => {
+    stopTranslationCamera("Camera preview is off.");
+});
+
+window.addEventListener("pagehide", () => {
+    stopTranslationCamera("");
+});

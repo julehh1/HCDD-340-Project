@@ -395,26 +395,3 @@ promptButtons.forEach((button) => {
         sendMessage(button.dataset.prompt);
     });
 });
-
-const recommendationSlides = document.querySelectorAll(".recommendation-slide");
-if (recommendationSlides.length) {
-    const recommendationPosition = document.querySelector("#recommendationPosition");
-    const previousRecommendation = document.querySelector("#previousRecommendation");
-    const nextRecommendation = document.querySelector("#nextRecommendation");
-    let activeRecommendation = 0;
-
-    const showRecommendation = (index) => {
-        activeRecommendation = (index + recommendationSlides.length) % recommendationSlides.length;
-        recommendationSlides.forEach((slide, slideIndex) => {
-            slide.hidden = slideIndex !== activeRecommendation;
-        });
-        recommendationPosition.textContent = `${activeRecommendation + 1} of ${recommendationSlides.length}`;
-    };
-
-    previousRecommendation.addEventListener("click", () => {
-        showRecommendation(activeRecommendation - 1);
-    });
-    nextRecommendation.addEventListener("click", () => {
-        showRecommendation(activeRecommendation + 1);
-    });
-}
