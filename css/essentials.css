@@ -288,6 +288,7 @@
     grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
     align-items: center;
     gap: 40px;
+    margin-top: var(--card-gap);
     padding: 32px;
     background: #edf3ef;
 }
