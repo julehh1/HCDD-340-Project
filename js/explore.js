@@ -1,8 +1,11 @@
+//-------------------------- DESTINATION STORAGE AND RECOMMENDATION DATA--------------------------
 const exploreStorageKey = "via-liked-destinations-v1";
 
 const bookedTrips = [
     { status: "booked", name: "Dolomites, trail by trail", destination: "Ortisei, Italy" }
 ];
+
+
 
 const bookedRecommendations = [
     {
@@ -30,6 +33,8 @@ const bookedRecommendations = [
         alt: "Historic European city at sunset"
     }
 ];
+
+
 
 const recommendedDestinations = [
     {
@@ -82,6 +87,8 @@ const recommendedDestinations = [
     }
 ];
 
+
+
 const tripActivityRecommendations = [
     {
         id: "sunrise-seceda",
@@ -106,6 +113,10 @@ const likedDestinationGrid = document.querySelector("#likedDestinationGrid");
 const likedEmpty = document.querySelector("#likedEmpty");
 const bookedSection = document.querySelector("#bookedRecommendations");
 
+
+
+
+// --------------------------LOAD SAVED LIKES--------------------------
 function readLikedDestinationIds() {
     try {
         const saved = window.localStorage.getItem(exploreStorageKey);
@@ -129,6 +140,10 @@ function readLikedDestinationIds() {
 
 let likedDestinationIds = readLikedDestinationIds();
 
+
+
+
+// --------------------------BUILD AND DISPLAY DESTINATION CARDS--------------------------
 function createDestinationCard(destination) {
     const card = document.createElement("article");
     card.className = "destination-card";
@@ -174,6 +189,10 @@ function renderDestinations(container, destinations) {
     container.replaceChildren(...destinations.map(createDestinationCard));
 }
 
+
+
+
+// --------------------------UPDATE THE BOOKED-TRIP RECOMMENDATION INTRO--------------------------
 const bookedTripsForRecommendations = bookedTrips.filter((trip) => trip.status === "booked");
 bookedSection.hidden = bookedTripsForRecommendations.length === 0;
 if (bookedTripsForRecommendations.length > 0) {
@@ -182,6 +201,9 @@ if (bookedTripsForRecommendations.length > 0) {
         `Inspired by ${tripNames} in ${bookedTripsForRecommendations.map((trip) => trip.destination).join(", ")}.`;
 }
 
+
+
+// --------------------------RENDER FEEDS AND HANDLE LIKES--------------------------
 function renderExploreFeed() {
     renderDestinations(document.querySelector("#bookedDestinationGrid"), bookedRecommendations);
     renderDestinations(document.querySelector("#recommendedDestinationGrid"), recommendedDestinations);
@@ -213,4 +235,7 @@ document.querySelector(".explore-page").addEventListener("click", (event) => {
     renderExploreFeed();
 });
 
+
+
+// --------------------------INITIALIZE THE EXPLORE FEED--------------------------
 renderExploreFeed();

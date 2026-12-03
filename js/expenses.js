@@ -1,3 +1,4 @@
+// --------------------------BUDGET, CATEGORIES, AND SAMPLE EXPENSES--------------------------
 const expenseBudget = 2600;
 const expenseStorageKey = "via-trip-expenses-v1";
 const expenseCategories = ["Transportation", "Lodging", "Food", "Activities", "Other"];
@@ -8,6 +9,10 @@ const starterExpenses = [
     { id: "sample-lift", name: "Cable car passes", amount: 84, category: "Activities", payer: "Travel partner" }
 ];
 
+
+
+
+// --------------------------EXPENSE PAGE ELEMENTS AND VALIDATION--------------------------
 const expenseForm = document.querySelector("#expenseForm");
 const expenseList = document.querySelector("#expenseList");
 const expenseStatus = document.querySelector("#expenseStatus");
@@ -27,6 +32,9 @@ const isValidExpense = (expense) =>
     expenseCategories.includes(expense.category) &&
     typeof expense.payer === "string";
 
+
+
+//-------------------------- LOAD SAVED EXPENSES--------------------------
 const loadExpenses = () => {
     try {
         const savedExpenses = window.localStorage.getItem(expenseStorageKey);
@@ -49,6 +57,9 @@ const loadExpenses = () => {
 
 let expenses = loadExpenses();
 
+
+
+// --------------------------SAVE EXPENSES--------------------------
 const saveExpenses = () => {
     try {
         window.localStorage.setItem(expenseStorageKey, JSON.stringify(expenses));
@@ -59,6 +70,9 @@ const saveExpenses = () => {
     }
 };
 
+
+
+// --------------------------RENDER EXPENSES AND UPDATE THE BUDGET--------------------------
 const renderExpenses = () => {
     const total = Math.round(expenses.reduce((sum, expense) => sum + expense.amount, 0) * 100) / 100;
     const remaining = expenseBudget - total;
@@ -109,6 +123,9 @@ const renderExpenses = () => {
     });
 };
 
+
+
+// --------------------------VALIDATE AND ADD A NEW EXPENSE--------------------------
 expenseForm.addEventListener("submit", (event) => {
     event.preventDefault();
     const name = document.querySelector("#expenseName").value.trim();
@@ -135,4 +152,8 @@ expenseForm.addEventListener("submit", (event) => {
     renderExpenses();
 });
 
+
+
+
+// --------------------------INITIALIZE THE EXPENSE LIST--------------------------
 renderExpenses();

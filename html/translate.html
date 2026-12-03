@@ -50,13 +50,13 @@
                 
             </div>
 
-            <form id="translationForm">
+            <div class="translator-controls">
 
 <!--LANGUAGE SELECTORS-->
                 <div class="language-row">
                     <label class="essentials-field" for="sourceLanguage">
                         
-                        <select id="sourceLanguage" name="sourceLanguage">
+                        <select id="sourceLanguage">
                             <option value="en">English</option>
                             <option value="it">Italian</option>
                             <option value="es">Spanish</option>
@@ -68,7 +68,7 @@
                     <button class="language-swap" id="swapLanguages" type="button" aria-label="Swap languages">⇄</button>
                     <label class="essentials-field" for="targetLanguage">
                         
-                        <select id="targetLanguage" name="targetLanguage">
+                        <select id="targetLanguage">
                             <option value="it">Italian</option>
                             <option value="en">English</option>
                             <option value="es">Spanish</option>
@@ -82,21 +82,19 @@
 <!--PHRASE INPUT-->
                 <label class="essentials-field" for="sourceText">
                     Your phrase
-                    <textarea id="sourceText" name="sourceText" rows="3" placeholder="Type a phrase..." required></textarea>
+                    <textarea id="sourceText" rows="3" placeholder="Type a phrase..."></textarea>
                 </label>
 
-                <button class="essentials-primary-button" type="submit">Translate <span>→</span></button>
-            </form>
-
-<!--TRANSLATION RESULT-->
-            <div class="translation-result-card" aria-live="polite">
-                <p class="resource-category">Translation</p>
-                <p class="translation-result" id="translationOutput">Your translation will appear here.</p>
+                <button class="essentials-primary-button" type="button">Translate <span>→</span></button>
             </div>
 
-            <p class="essentials-status" id="translationStatus" role="status"></p>
+<!--TRANSLATION RESULT-->
+            <div class="translation-result-card">
+                <p class="resource-category">Translation</p>
+                <p class="translation-result">Your translation will appear here.</p>
+            </div>
 
-            
+        </section>
 
 <!--CAMERA TRANSLATION-->
         <section class="essentials-panel translation-camera-feature" aria-labelledby="cameraTranslationTitle">
@@ -123,12 +121,11 @@
 
                 <div class="translation-camera-preview-header">
                     <span>CAMERA PREVIEW</span>
-                    <span class="translation-camera-indicator" id="translationCameraState">OFF</span>
+                    <span class="translation-camera-indicator">OFF</span>
                 </div>
 
-                <div class="translation-camera-scene" id="translationCameraScene">
-                    <video class="translation-camera-video" id="translationCameraVideo" autoplay playsinline muted hidden></video>
-                    <div class="translation-camera-prompt" id="translationCameraPrompt">
+                <div class="translation-camera-scene">
+                    <div class="translation-camera-prompt">
                         <div class="translation-camera-icon">
                             
                             <!-- Camera icon SVG -->
@@ -141,14 +138,8 @@
 
                         <h3>Enable your camera</h3>
                         <p>Turn on camera access to see the preview.</p>
-                        
-                        <button class="translation-camera-enable" id="enableTranslationCamera" type="button">Enable camera</button>
+                        <button class="translation-camera-enable" type="button">Enable camera</button>
                     </div>
-                </div>
-
-                <div class="translation-camera-footer">
-                    <p id="translationCameraStatus" role="status">Your camera is off until you enable it.</p>
-                    <button class="translation-camera-disable" id="disableTranslationCamera" type="button" hidden>Turn off</button>
                 </div>
 
             </div>

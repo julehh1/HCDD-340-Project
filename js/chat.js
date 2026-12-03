@@ -1,9 +1,13 @@
+// --------------------------CHAT PAGE ELEMENTS--------------------------
 const chatForm = document.querySelector("#chatForm");
 const chatInput = document.querySelector("#chatInput");
 const chatThread = document.querySelector(".chat-thread");
 const promptButtons = document.querySelectorAll(".chat-prompts [data-prompt]");
 const chatConversation = document.querySelector("#chatConversation");
 
+
+
+// --------------------------DEFAULT PROMPT RESPONSES AND MESSAGES--------------------------
 const promptResponses = new Map([
     ["Surprise me", "Surprise pick: spend five days in the Dolomites, with a sunrise hike at Seceda and a relaxed afternoon by Lago di Braies."],
     ["Find a trip under $2,000", "I’ll keep the trip under $2,000. The Dolomites can fit your budget with an early flight to Venice and a cozy guesthouse in Ortisei."],
@@ -27,6 +31,10 @@ const initialMessages = [
     }
 ];
 
+
+
+
+// --------------------------CHAT HISTORY HELPERS--------------------------
 const formatTime = () => new Intl.DateTimeFormat(undefined, {
     hour: "numeric",
     minute: "2-digit"
@@ -74,6 +82,9 @@ const isValidSession = (session) =>
 
 let historyReadFailed = false;
 
+
+
+// LOAD SAVED CHAT HISTORY
 const loadHistory = () => {
     try {
         const saved = window.localStorage.getItem(historyStorageKey);
@@ -95,6 +106,9 @@ const loadHistory = () => {
     }
 };
 
+
+
+// --------------------------ACTIVE CHAT SESSION--------------------------
 let sessions = [];
 let activeSessionId = "";
 
@@ -121,6 +135,7 @@ const saveHistory = () => {
     }
 };
 
+// --------------------------CREATE AND RENDER MESSAGES--------------------------
 const createMessageElement = (message) => {
     const article = document.createElement("article");
     article.className = `chat-message ${message.role}`;
@@ -225,6 +240,10 @@ const renderSession = (session) => {
     });
 };
 
+
+
+
+//-------------------------- DISPLAY AND SELECT CHAT HISTORY--------------------------
 const renderHistoryList = () => {
     const list = document.querySelector("#chatHistoryList");
     if (!list) {
@@ -282,6 +301,10 @@ const setHistoryOpen = (open) => {
     }
 };
 
+
+
+
+// --------------------------SEND CHAT MESSAGES--------------------------
 const appendHomeMessage = (role, text) => {
     const article = createMessageElement({ role, text });
     chatThread.append(article);
@@ -331,6 +354,9 @@ chatForm.addEventListener("submit", (event) => {
     chatInput.focus({ preventScroll: true });
 });
 
+
+
+// --------------------------SET UP CHAT HISTORY CONTROLS--------------------------
 if (chatConversation) {
     if (!historyReadFailed) {
         saveHistory();
@@ -388,6 +414,9 @@ if (chatConversation) {
     });
 }
 
+
+
+//-------------------------- HANDLE SUGGESTED PROMPTS--------------------------
 promptButtons.forEach((button) => {
     button.addEventListener("click", () => {
         sendMessage(button.dataset.prompt);

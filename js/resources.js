@@ -1,3 +1,4 @@
+// --------------------------NEARBY PLACE ELEMENTS AND FILTER STATE--------------------------
 const nearbySearch = document.querySelector("#nearbySearch");
 const nearbyCategoryFilters = Array.from(document.querySelectorAll("[data-nearby-category]"));
 const nearbyFilterToggle = document.querySelector("#nearbyFilterToggle");
@@ -7,6 +8,10 @@ const nearbyResultCount = document.querySelector("#nearbyResultCount");
 const nearbyEmpty = document.querySelector("#nearbyEmpty");
 let activeNearbyCategory = "all";
 
+
+
+
+//-------------------------- APPLY SEARCH AND CATEGORY FILTERS--------------------------
 function updateNearbyPlaces() {
     const searchText = nearbySearch.value.trim().toLowerCase();
     let visibleCount = 0;
@@ -28,6 +33,10 @@ function updateNearbyPlaces() {
     nearbyResultCount.textContent = `${visibleCount} ${placeWord} within a 20-minute walk`;
 }
 
+
+
+
+//-------------------------- CONNECT SEARCH AND FILTER-PANEL CONTROLS--------------------------
 nearbySearch.addEventListener("input", updateNearbyPlaces);
 nearbyFilterToggle.addEventListener("click", () => {
     const isExpanded = nearbyFilterToggle.getAttribute("aria-expanded") === "true";
@@ -35,6 +44,9 @@ nearbyFilterToggle.addEventListener("click", () => {
     nearbyCategoryFilterList.hidden = isExpanded;
 });
 
+
+
+// --------------------------SELECT A CATEGORY AND REFRESH RESULTS--------------------------
 nearbyCategoryFilters.forEach((filterButton) => {
     filterButton.addEventListener("click", () => {
         activeNearbyCategory = filterButton.dataset.nearbyCategory;

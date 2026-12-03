@@ -1,3 +1,4 @@
+// --------------------------ITINERARY DATA--------------------------
 const dayPlans = [
     {
         eyebrow: "DAY 1 · ARRIVAL IN ORTISEI",
@@ -120,6 +121,9 @@ const dayPlans = [
     }
 ];
 
+
+
+//-------------------------- PAGE ELEMENTS AND STATE--------------------------
 const dayTabs = [...document.querySelectorAll(".day[data-day]")];
 const dayPanel = document.querySelector("#dayItineraryPanel");
 const itineraryList = document.querySelector("#itineraryList");
@@ -132,10 +136,17 @@ const itemForm = document.querySelector("#itineraryItemForm");
 const itemTitleInput = document.querySelector("#newItemTitle");
 let selectedDayIndex = 0;
 
+
+
+
+//-------------------------- STATUS MESSAGE--------------------------
 const setActionStatus = (message) => {
     actionStatus.textContent = message;
 };
 
+
+
+// --------------------------BUILD AN ACTIVITY ROW--------------------------
 const createItineraryRow = (activity, dayIndex) => {
     const row = document.createElement("article");
     row.className = "itinerary-row";
@@ -199,6 +210,10 @@ const createItineraryRow = (activity, dayIndex) => {
     return row;
 };
 
+
+
+
+// --------------------------RENDER THE SELECTED DAY--------------------------
 const renderDay = (index) => {
     const plan = dayPlans[index];
     const tab = dayTabs[index];
@@ -232,12 +247,19 @@ const renderDay = (index) => {
     document.querySelector("#itineraryMapLabel").textContent = plan.stops;
 };
 
+
+
+
+// --------------------------ADD AN ACTIVITY TO A DAY--------------------------
 const addActivityToDay = (index, activity) => {
     dayPlans[index].activities.push(activity);
     renderDay(index);
     setActionStatus(`Added ${activity.title} to Day ${index + 1}.`);
 };
 
+
+
+// --------------------------ADD-ITEM DIALOG AND FORM--------------------------
 document.querySelector("#addItineraryItem").addEventListener("click", () => {
     document.querySelector("#dialogDayLabel").textContent = `DAY ${selectedDayIndex + 1}`;
     itemDialog.showModal();
@@ -284,6 +306,10 @@ itemForm.addEventListener("submit", (event) => {
     });
 });
 
+
+
+
+// --------------------------VIA RECOMMENDATION--------------------------
 document.querySelector("#askViaForAddition").addEventListener("click", () => {
     viaSuggestion.hidden = false;
     setActionStatus(`Via has a recommendation for Day ${selectedDayIndex + 1}.`);
@@ -299,6 +325,9 @@ document.querySelector("#dismissViaRecommendation").addEventListener("click", ()
     setActionStatus("Recommendation dismissed.");
 });
 
+
+
+// --------------------------DAY TAB CLICK AND KEYBOARD NAVIGATION--------------------------
 dayTabs.forEach((tab, index) => {
     tab.addEventListener("click", () => {
         renderDay(index);
@@ -324,4 +353,5 @@ dayTabs.forEach((tab, index) => {
     });
 });
 
+//-------------------------- INITIAL DAY--------------------------
 renderDay(0);

@@ -1,3 +1,4 @@
+// PROFILE STORAGE AND FORM ELEMENTS
 const STORAGE_KEY = "viaProfile";
 
 const form = document.getElementById("profileFields");
@@ -12,6 +13,7 @@ const fields = {
     travelStyle: document.getElementById("travelStyle"),
 };
 
+// LOAD AND FORMAT PROFILE DATA
 function getProfile() {
     try {
         return JSON.parse(localStorage.getItem(STORAGE_KEY));
@@ -24,6 +26,7 @@ function capitalize(text) {
     return text ? text.charAt(0).toUpperCase() + text.slice(1) : "";
 }
 
+// SHOW THE SAVED PROFILE OR EDIT FORM
 function showView(profile) {
     const fullName = `${profile.firstName} ${profile.lastName}`.trim();
 
@@ -51,6 +54,7 @@ function showForm(profile) {
     view.hidden = true;
 }
 
+// PROFILE ACTIONS
 // Save
 document.getElementById("saveProfile").addEventListener("click", () => {
     const profile = {

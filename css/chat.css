@@ -661,7 +661,6 @@ html.chat-document::-webkit-scrollbar,
 
     .chat-pick-card .pick-overlay {
         height: 100%;
-        min-height: 300px;
         box-sizing: border-box;
     }
 }

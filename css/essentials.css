@@ -9,10 +9,6 @@
     padding: 0;
 }
 
-.essentials-header .eyebrow {
-    margin: 0 0 var(--eyebrow-gap);
-}
-
 .essentials-header h1 {
     margin: 0 0 8px;
 }
@@ -35,11 +31,6 @@
     justify-content: space-between;
     gap: 16px;
     margin-bottom: 20px;
-}
-
-.essentials-panel-heading .eyebrow,
-.expense-list-heading .eyebrow {
-    margin: 0 0 var(--eyebrow-gap);
 }
 
 .essentials-panel h2 {
@@ -131,7 +122,6 @@
 .language-swap:focus-visible,
 .essentials-primary-button:focus-visible,
 .translation-camera-enable:focus-visible,
-.translation-camera-disable:focus-visible,
 .expense-remove:focus-visible {
     outline: 3px solid #9fb3aa;
     outline-offset: 2px;
@@ -230,7 +220,7 @@
 }
 
 /* TRANSLATOR */
-#translationForm {
+.translator-controls {
     display: grid;
     gap: 16px;
 }
@@ -302,10 +292,6 @@
     background: #edf3ef;
 }
 
-.translation-camera-copy .eyebrow {
-    margin: 0 0 var(--eyebrow-gap);
-}
-
 .translation-camera-copy h2 {
     max-width: 16ch;
     margin: 0 0 14px;
@@ -370,8 +356,7 @@
     background: var(--green-dark);
 }
 
-.translation-camera-preview-header,
-.translation-camera-footer {
+.translation-camera-preview-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -412,13 +397,6 @@
     overflow: hidden;
     border-radius: 16px;
     background: linear-gradient(145deg, #bac9b9, #819887 52%, #536b5f);
-}
-
-.translation-camera-video {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
 }
 
 .translation-camera-prompt {
@@ -470,8 +448,7 @@
     line-height: 1.45;
 }
 
-.translation-camera-enable,
-.translation-camera-disable {
+.translation-camera-enable {
     min-height: 40px;
     padding: 10px 16px;
     border: 0;
@@ -483,46 +460,8 @@
     cursor: pointer;
 }
 
-.translation-camera-enable:hover,
-.translation-camera-disable:hover {
+.translation-camera-enable:hover {
     background: var(--green-dark);
-}
-
-.translation-camera-enable:disabled {
-    cursor: wait;
-    opacity: 0.7;
-}
-
-.translation-camera-footer {
-    flex-wrap: wrap;
-    padding: 12px 4px 0;
-    font-size: 12px;
-}
-
-.translation-camera-footer p {
-    margin: 0;
-    color: #e2e9e5;
-    line-height: 1.4;
-}
-
-.translation-camera-disable {
-    min-height: 32px;
-    padding: 6px 12px;
-    background: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    font-size: 12px;
-}
-
-.translation-camera-preview.is-active .translation-camera-indicator {
-    color: #dff0e5;
-}
-
-.translation-camera-preview.is-active .translation-camera-indicator::before {
-    background: #a9d8bd;
-}
-
-.translation-camera-preview.is-active .translation-camera-scene {
-    background: #172a24;
 }
 
 /* PHRASEBOOK */
@@ -731,7 +670,6 @@
 
     .expense-workspace {
         grid-template-columns: 1fr;
-        gap: 28px;
     }
 }
 
@@ -1018,7 +956,6 @@
 
 .nearby-place a {
     display: inline-flex;
-    flex: 0 0 auto;
     align-items: center;
     justify-content: center;
     min-height: 44px;

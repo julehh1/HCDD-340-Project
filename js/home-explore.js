@@ -1,3 +1,4 @@
+// --------------------------LIKED DESTINATION STORAGE--------------------------
 const homeExploreStorageKey = "via-liked-destinations-v1";
 const homeExploreLikeButtons = document.querySelectorAll(".home-explore-like");
 let homeLikedDestinationIds = [];
@@ -18,6 +19,9 @@ try {
     console.error("Unable to load liked destinations.", error);
 }
 
+
+
+//-------------------------- UPDATE LIKE BUTTONS FROM SAVED STATE--------------------------
 function updateHomeExploreLikeButtons() {
     homeExploreLikeButtons.forEach((button) => {
         const isLiked = homeLikedDestinationIds.includes(button.dataset.destinationId);
@@ -28,6 +32,9 @@ function updateHomeExploreLikeButtons() {
     });
 }
 
+
+
+//-------------------------- TOGGLE AND SAVE DESTINATION LIKES--------------------------
 document.querySelector("#homeExplore").addEventListener("click", (event) => {
     const button = event.target.closest("[data-destination-id]");
     if (!button) {
@@ -48,4 +55,8 @@ document.querySelector("#homeExplore").addEventListener("click", (event) => {
     updateHomeExploreLikeButtons();
 });
 
+
+
+
+// --------------------------INITIALIZE LIKE BUTTONS--------------------------
 updateHomeExploreLikeButtons();

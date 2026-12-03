@@ -1,6 +1,6 @@
 /* 50px page gutters, 24px top/card gaps, and an 8px eyebrow gap */
 
-/* SHARED PAGE LAYOUT */
+/* ---------------SHARED PAGE LAYOUT--------------- */
 :root {
     --bg: #EFEFEF;
     --green-dark: #2f4a42;
@@ -188,7 +188,6 @@ nav {
 }
 
 .via-suggestion .suggestion-label {
-    margin: 0 0 var(--eyebrow-gap);
     color: #d6e3dc;
     font-size: 11px;
     font-weight: 600;

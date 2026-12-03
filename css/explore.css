@@ -137,10 +137,6 @@
     font-size: 14px;
 }
 
-.liked-empty[hidden] {
-    display: none;
-}
-
 /* TABLET GRID */
 @media (max-width: 900px) {
     .destination-grid {
