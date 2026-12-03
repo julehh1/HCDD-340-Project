@@ -165,14 +165,12 @@ const createMessageElement = (message) => {
         heading.textContent = message.offers.every((offer) => offer.icon === "flight")
             ? "Recommended flights"
             : "Recommended picks";
-        offers.setAttribute("aria-label", heading.textContent);
         offers.append(heading);
         message.offers.forEach((offer) => {
             const card = document.createElement("div");
             card.className = "chat-offer";
             const icon = document.createElement("span");
             icon.className = `chat-offer-icon ${offer.icon}`;
-            icon.setAttribute("aria-hidden", "true");
             const details = document.createElement("span");
             details.className = "chat-offer-details";
             details.textContent = offer.title;

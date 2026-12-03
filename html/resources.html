@@ -30,14 +30,18 @@
         </ul>
     </nav>
 
-<!--PAGE TITLE-->
+
     <main class="container essentials-page resources-page">
+
+        
 <!--PAGE TITLE-->
         <header class="essentials-header resources-page-header">
             <p class="eyebrow">Travel Resources</p>
             <h1>Find nearby resources</h1>
             <p>Search useful places around Ortisei, Italy.</p>
         </header>
+
+
 
 <!--NEARBY RESOURCE SEARCH-->
         <section class="nearby-panel" aria-label="Nearby places">
@@ -46,7 +50,7 @@
                 <div class="nearby-search-row">
                     <label class="nearby-search" for="nearbySearch">
 
-                        <svg class="nearby-search-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <svg class="nearby-search-icon" viewBox="0 0 24 24">
                             <circle cx="10.8" cy="10.8" r="6.3"></circle>
                             <path d="m15.5 15.5 5 5"></path>
                         </svg>
@@ -66,6 +70,8 @@
 
                     <p class="nearby-location-status">Location updated just now</p>
                 </div>
+
+
 
 <!--NEARBY RESOURCE CATEGORIES-->
                 <div class="nearby-category-filters" id="nearbyCategoryFilters" role="group" aria-label="Filter nearby places">
@@ -95,71 +101,84 @@
                     </button>
                 </div>
 
-                <p class="nearby-result-count" id="nearbyResultCount" role="status" aria-live="polite">
+                <p class="nearby-result-count" id="nearbyResultCount" role="status">
                     5 places within a 20-minute walk
                 </p>
             </div>
+
+
 
 <!--NEARBY RESOURCE RESULTS AND MAP-->
             <div class="nearby-layout">
                 <div class="nearby-resource-list" id="nearbyResourceList">
                     <article class="nearby-place" data-category="pharmacy">
-                        <div class="nearby-place-icon" aria-hidden="true">
+                        
+                        <div class="nearby-place-icon">
                             <img src="../images/Pharmacy.png" alt="">
                         </div>
+                        
                         <div class="nearby-place-content">
                             <p class="nearby-place-category">Pharmacy</p>
                             <h2>Farmacia Stufan</h2>
                             <p class="nearby-place-details">Open until 8:00 PM · 180 m away</p>
                         </div>
+                        
                         <a href="https://www.google.com/maps/search/?api=1&amp;query=Farmacia+Stufan+Ortisei+Italy" target="_blank" rel="noopener noreferrer">Directions</a>
                     </article>
 
                     <article class="nearby-place" data-category="restroom">
-                        <div class="nearby-place-icon" aria-hidden="true">
+                        <div class="nearby-place-icon">
                             <img src="../images/Public%20restroom.png" alt="">
                         </div>
+                       
                         <div class="nearby-place-content">
                             <p class="nearby-place-category">Public restroom</p>
                             <h2>Piazza Sant'Antonio</h2>
                             <p class="nearby-place-details">Accessible · Open until 10:00 PM · 260 m away</p>
                         </div>
+                        
                         <a href="https://www.google.com/maps/search/?api=1&amp;query=Public+restroom+Piazza+Sant%27Antonio+Ortisei+Italy" target="_blank" rel="noopener noreferrer">Directions</a>
                     </article>
 
                     <article class="nearby-place" data-category="atm">
-                        <div class="nearby-place-icon" aria-hidden="true">
+                        <div class="nearby-place-icon">
                             <img src="../images/ATM.png" alt="">
                         </div>
+                        
                         <div class="nearby-place-content">
                             <p class="nearby-place-category">ATM</p>
                             <h2>Piazza Sant'Antonio</h2>
                             <p class="nearby-place-details">Open 24 hours · 350 m away</p>
                         </div>
+                        
                         <a href="https://www.google.com/maps/search/?api=1&amp;query=ATM+Piazza+Sant%27Antonio+Ortisei+Italy" target="_blank" rel="noopener noreferrer">Directions</a>
                     </article>
 
                     <article class="nearby-place" data-category="water">
-                        <div class="nearby-place-icon" aria-hidden="true">
+                        <div class="nearby-place-icon">
                             <img src="../images/Water.png" alt="">
                         </div>
+                        
                         <div class="nearby-place-content">
                             <p class="nearby-place-category">Drinking water</p>
                             <h2>Fountain on Via Rezia</h2>
                             <p class="nearby-place-details">Free refill · 420 m away</p>
                         </div>
+                        
                         <a href="https://www.google.com/maps/search/?api=1&amp;query=Fountain+Via+Rezia+Ortisei+Italy" target="_blank" rel="noopener noreferrer">Directions</a>
                     </article>
 
                     <article class="nearby-place" data-category="wifi">
-                        <div class="nearby-place-icon" aria-hidden="true">
+                        <div class="nearby-place-icon">
                             <img src="../images/WIFI.png" alt="">
                         </div>
+                        
                         <div class="nearby-place-content">
                             <p class="nearby-place-category">Wi-Fi</p>
                             <h2>Tourist information center</h2>
                             <p class="nearby-place-details">Opens at 9:00 AM · 650 m away</p>
                         </div>
+                        
                         <a href="https://www.google.com/maps/search/?api=1&amp;query=Tourist+information+center+Ortisei+Italy" target="_blank" rel="noopener noreferrer">Directions</a>
                     </article>
                 </div>
@@ -172,6 +191,7 @@
                         src="https://www.openstreetmap.org/export/embed.html?bbox=11.6350%2C46.5550%2C11.7100%2C46.6000&amp;layer=mapnik&amp;marker=46.5753%2C11.6717"
                         loading="lazy">
                     </iframe>
+                    
                     <p class="nearby-map-note">
                         Map by <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>.
                         Nearby locations are sample places.

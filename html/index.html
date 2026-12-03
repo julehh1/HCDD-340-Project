@@ -40,57 +40,68 @@
 <!--PAGE TITLE-->
 
     <div class="container">
-
     <header id="homeHeader">
                 <div>
                     <p class="eyebrow">Your AI travel companion</p>
                     <h1>You dream it. Via plans it.</h1>
                 </div>
-                <div class="avatar" aria-label="Profile"></div>
+
+                <div class="avatar"></div>
             </header>
 
 
 <!--VIA CHAT PREVIEW-->
 
-            <section id="homeChat" aria-label="Chat preview with Via">
+            <section id="homeChat">
                 <header class="chat-header">
                     <h2>Via Chat</h2>
-                    <a class="chat-open-full" href="chat.html">Open full chat <span aria-hidden="true">→</span></a>
+                    <a class="chat-open-full" href="chat.html">Open full chat <span>→</span></a>
                 </header>
 
                 <div class="chat-thread" aria-live="polite" aria-label="Conversation messages" tabindex="0">
                     <div class="chat-date-divider"><span>Today</span></div>
+                    
                     <article class="chat-message assistant">
                         <img class="chat-avatar" src="../images/white%20app%20logo.png" alt="">
+                        
                         <div class="chat-message-body">
                             <p class="chat-sender">Via</p>
                             <div class="message">Tell me where you want to go, or simply how you want to feel.</div>
-                            <time>10:24 AM</time>
                         </div>
                     </article>
+
                     <article class="chat-message user">
+                        
                         <div class="chat-message-body">
                             <div class="user-message">I want to use my 2 weeks PTO somewhere fun with hiking.</div>
                             <time>You · 10:25 AM</time>
+                        
                         </div>
                     </article>
+
                     <article class="chat-message assistant">
                         <img class="chat-avatar" src="../images/white%20app%20logo.png" alt="">
+
                         <div class="chat-message-body">
                             <p class="chat-sender">Via</p>
+
                             <div class="message">
-                                The Dolomites are perfect for you.
-                                <div class="chat-offers" aria-label="Recommended flights">
+                                The Dolomites are perfect for you. I’d mix iconic ridge walks, a quiet lake day, and cozy rifugios with mountain views.
+                                Fly into Venice from $486, then stay in Ortisei for easy access to the best trails.
+                                <div class="chat-offers">
                                     <p class="chat-offers-heading">Recommended flights</p>
+                                    
                                     <div class="chat-offer">
-                                        <span class="chat-offer-icon flight" aria-hidden="true"></span>
+                                        <span class="chat-offer-icon flight"></span>
                                         <span class="chat-offer-details">Newark (EWR) → Venice (VCE)<small>1 stop · Round trip</small></span>
                                         <strong>$486</strong>
                                     </div>
+                                    
                                     <div class="chat-offer">
-                                        <span class="chat-offer-icon flight" aria-hidden="true"></span>
+                                        <span class="chat-offer-icon flight"></span>
                                         <span class="chat-offer-details">New York (JFK) → Venice (VCE)<small>1 stop · Round trip</small></span>
                                         <strong>$512</strong>
+                                    
                                     </div>
                                 </div>
                             </div>
@@ -99,18 +110,22 @@
                 </div>
 
                 <div class="chat-composer">
-                    <div class="chat-prompts" aria-label="Suggested prompts">
+
+                    <div class="chat-prompts">
                         <button type="button" data-prompt="Surprise me">Surprise me</button>
                         <button type="button" data-prompt="Find a trip under $2,000">Under $2,000</button>
                         <button type="button" data-prompt="Plan a trip under 7 days">Under 7 days</button>
                         <button type="button" data-prompt="Plan a weekend trip">Weekend trip</button>
                     </div>
+
                     <form class="chat-input-row" id="chatForm">
                         <button class="chat-attach" type="button" aria-label="Add to your message">+</button>
                         <input id="chatInput" type="text" aria-label="Message Via" placeholder="Ask Via to plan anything...">
                         <button class="chat-send" type="submit" aria-label="Send message">→</button>
                     </form>
+
                     <small class="chat-disclaimer">Via can make mistakes. Check important travel details.</small>
+
                 </div>
             </section>
             
@@ -140,35 +155,46 @@
 
             <section id="homeExplore">
                 <header class="home-explore-heading">
+
                     <div>
                         <p class="eyebrow">Inspired by your booked trip</p>
                         <h2>Explore nearby</h2>
                     </div>
-                    <a class="home-explore-more" href="explore.html">Show more <span aria-hidden="true">→</span></a>
+
+                    <a class="home-explore-more" href="explore.html">Show more <span>→</span></a>
                 </header>
+
                 <div class="explore-cards">
                     <article class="explore-card">
+
                         <div class="explore-card-image">
                             <img src="../images/dolomites.png" alt="Mountain ridgeline above the Dolomites">
                             <button class="home-explore-like" type="button" data-destination-id="sunrise-seceda" data-destination-name="Sunrise at Seceda" aria-label="Like Sunrise at Seceda" aria-pressed="false">♡</button>
                         </div>
+
                         <div class="explore-card-details">
                             <p class="explore-card-location">Seceda · Val Gardena</p>
                             <h3>Sunrise at Seceda</h3>
                             <p>Take the first cable car up for a quieter start on the ridgeline.</p>
                         </div>
+
                     </article>
+
                     <article class="explore-card">
+
                         <div class="explore-card-image">
                             <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=80" alt="Alpine lake surrounded by mountain peaks">
                             <button class="home-explore-like" type="button" data-destination-id="braies-loop" data-destination-name="Lago di Braies loop" aria-label="Like Lago di Braies loop" aria-pressed="false">♡</button>
                         </div>
+
                         <div class="explore-card-details">
                             <p class="explore-card-location">Lago di Braies · 5.1 km</p>
                             <h3>Lago di Braies loop</h3>
                             <p>Walk the lakeside trail early for a peaceful day by the water.</p>
                         </div>
+
                     </article>
+
                 </div>
             </section>
 
@@ -181,25 +207,25 @@
 
                     <li>
                         <a class="essential-link" href="resources.html">
-                            <span class="tile" aria-hidden="true"><img src="../images/icon.resources.png" alt=""></span>
+                            <span class="tile"><img src="../images/icon.resources.png" alt=""></span>
                             <span>Find resources</span>
                         </a>
                     </li>
                     <li>
                         <a class="essential-link" href="translate.html">
-                            <span class="tile cream" aria-hidden="true"><img src="../images/icon.translate.png" alt=""></span>
+                            <span class="tile cream"><img src="../images/icon.translate.png" alt=""></span>
                             <span>Translate</span>
                         </a>
                     </li>
                     <li>
                         <a class="essential-link" href="expenses.html">
-                            <span class="tile pink" aria-hidden="true"><img src="../images/icon.expenses.png" alt=""></span>
+                            <span class="tile pink"><img src="../images/icon.expenses.png" alt=""></span>
                             <span>Expenses</span>
                         </a>
                     </li>
                     <li>
                         <a class="essential-link" href="chat.html">
-                            <span class="tile lilac" aria-hidden="true"><img src="../images/icon.via.png" alt=""></span>
+                            <span class="tile lilac"><img src="../images/icon.via.png" alt=""></span>
                             <span>Ask Via</span>
                         </a>
                     </li>

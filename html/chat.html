@@ -37,13 +37,13 @@
 <!--CHAT CONVERSATION-->
 
     <main class="container chat-page">
-        <section id="chatConversation" aria-label="Conversation with Via">
+        <section id="chatConversation">
             
             <!--CHAT HEADER-->
             <header class="chat-header">
 
-                <button class="chat-history-toggle" id="chatHistoryToggle" type="button" aria-controls="chatHistoryLayer" aria-expanded="false" aria-label="Open chat history">
-                    <span class="chat-history-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+                <button class="chat-history-toggle" id="chatHistoryToggle" type="button" aria-controls="chatHistoryLayer" aria-expanded="false">
+                    <span class="chat-history-icon"><span></span><span></span><span></span></span>
                     <span>History</span>
                 </button>
 
@@ -80,17 +80,17 @@
                             
                             <p>Fly into Venice from $486, then stay in Ortisei for easy access to the best trails.</p>
 
-                            <div class="chat-offers" aria-label="Recommended flights">
+                            <div class="chat-offers">
                                 <p class="chat-offers-heading">Recommended flights</p>
 
                                 <div class="chat-offer">
-                                    <span class="chat-offer-icon flight" aria-hidden="true"></span>
+                                    <span class="chat-offer-icon flight"></span>
                                     <span class="chat-offer-details">Newark (EWR) → Venice (VCE)<small>1 stop · Round trip</small></span>
                                     <strong>$486</strong>
                                 </div>
 
                                 <div class="chat-offer">
-                                    <span class="chat-offer-icon flight" aria-hidden="true"></span>
+                                    <span class="chat-offer-icon flight"></span>
                                     <span class="chat-offer-details">New York (JFK) → Venice (VCE)<small>1 stop · Round trip</small></span>
                                     <strong>$512</strong>
                                 </div>
@@ -106,7 +106,7 @@
 <!--CHAT COMPOSER-->
             <div class="chat-composer">
 
-                <div class="chat-prompts" aria-label="Suggested prompts">
+                <div class="chat-prompts">
                     <button type="button" data-prompt="Surprise me">Surprise me</button>
                     <button type="button" data-prompt="Find a trip under $2,000">Under $2,000</button>
                     <button type="button" data-prompt="Plan a trip under 7 days">Under 7 days</button>
@@ -124,37 +124,49 @@
         </section>
 
 <!--CHAT SIDEBAR-->
-        <aside class="chat-sidebar" aria-label="Via's pick for you">
-            <!--VIA'S PICK-->
-            <section class="chat-pick-card" aria-label="Via's pick for you">
+        <aside class="chat-sidebar">
+
+
+
+<!--VIA'S PICK-->
+            <section class="chat-pick-card">
+
                 <div class="pick-overlay">
                     <div class="match-badge">84% match</div>
+
                     <div class="pick-content">
                         <p class="pick-label">VIA'S PICK FOR YOU</p>
                         <h2>Dolomites, trail by trail</h2>
                         <p>7 days • Jun 12-19 • 2 travelers</p>
                         <a href="trips.html" class="pick-button">Explore my plan<span>→</span></a>
                     </div>
+
                 </div>
             </section>
 
         </aside>
     </main>
 
-<!--CHAT HISTORY DRAWER-->
 
+
+<!--CHAT HISTORY DRAWER-->
     <div class="chat-history-layer" id="chatHistoryLayer" hidden>
         <button class="chat-history-backdrop" type="button" data-close-chat-history aria-label="Close chat history"></button>
+        
         <aside class="chat-history-drawer" role="dialog" aria-modal="true" aria-labelledby="chatHistoryTitle">
+            
             <header class="chat-history-drawer-header">
                 <h2 id="chatHistoryTitle">Your chats</h2>
                 <button class="chat-history-close" type="button" data-close-chat-history aria-label="Close chat history">×</button>
             </header>
-            <button class="chat-history-new" id="chatNewChat" type="button"><span aria-hidden="true">+</span> New chat</button>
+            
+            <button class="chat-history-new" id="chatNewChat" type="button"><span>+</span> New chat</button>
             <p class="chat-history-label">Recent conversations</p>
-            <ul class="chat-history-list" id="chatHistoryList" aria-label="Chat history"></ul>
-            <p class="chat-history-status" id="chatHistoryStatus" role="status" aria-live="polite"></p>
+            <ul class="chat-history-list" id="chatHistoryList"></ul>
+            <p class="chat-history-status" id="chatHistoryStatus" role="status"></p>
+        
         </aside>
+    
     </div>
 </body>
 </html>

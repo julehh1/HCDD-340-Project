@@ -32,7 +32,7 @@
 
     </nav>
 
-    <!--PAGE TITLE-->
+<!--PAGE TITLE-->
     <main class="container essentials-page">
         <header class="essentials-header">
             <p class="eyebrow">Travel toolkit</p>
@@ -40,21 +40,22 @@
             <p>Quick phrases for getting around, ordering a meal, and asking for help.</p>
         </header>
 
-        <!--TRANSLATOR-->
+<!--TRANSLATOR-->
         <section class="essentials-panel" aria-labelledby="translatorTitle">
             <div class="essentials-panel-heading">
                 <div>
                     <p class="eyebrow">Phrasebook</p>
                     <h2 id="translatorTitle">Translate a travel phrase</h2>
                 </div>
-                <p class="essentials-note">Works offline with the phrases below</p>
+                
             </div>
 
             <form id="translationForm">
-                <!--LANGUAGE SELECTORS-->
+
+<!--LANGUAGE SELECTORS-->
                 <div class="language-row">
                     <label class="essentials-field" for="sourceLanguage">
-                        From
+                        
                         <select id="sourceLanguage" name="sourceLanguage">
                             <option value="en">English</option>
                             <option value="it">Italian</option>
@@ -62,10 +63,11 @@
                             <option value="fr">French</option>
                             <option value="de">German</option>
                         </select>
+
                     </label>
                     <button class="language-swap" id="swapLanguages" type="button" aria-label="Swap languages">⇄</button>
                     <label class="essentials-field" for="targetLanguage">
-                        To
+                        
                         <select id="targetLanguage" name="targetLanguage">
                             <option value="it">Italian</option>
                             <option value="en">English</option>
@@ -73,27 +75,30 @@
                             <option value="fr">French</option>
                             <option value="de">German</option>
                         </select>
+
                     </label>
                 </div>
 
-                <!--PHRASE INPUT-->
+<!--PHRASE INPUT-->
                 <label class="essentials-field" for="sourceText">
                     Your phrase
-                    <textarea id="sourceText" name="sourceText" rows="3" placeholder="Type a phrase or choose one below" required></textarea>
+                    <textarea id="sourceText" name="sourceText" rows="3" placeholder="Type a phrase..." required></textarea>
                 </label>
-                <button class="essentials-primary-button" type="submit">Translate phrase <span aria-hidden="true">→</span></button>
+
+                <button class="essentials-primary-button" type="submit">Translate phrase <span>→</span></button>
             </form>
 
-            <!--TRANSLATION RESULT-->
+<!--TRANSLATION RESULT-->
             <div class="translation-result-card" aria-live="polite">
                 <p class="resource-category">Translation</p>
                 <p class="translation-result" id="translationOutput">Your translation will appear here.</p>
             </div>
-            <p class="essentials-status" id="translationStatus" role="status" aria-live="polite"></p>
+            
+            <p class="essentials-status" id="translationStatus" role="status"></p>
 
             
 
-        <!--CAMERA TRANSLATION-->
+<!--CAMERA TRANSLATION-->
         <section class="essentials-panel translation-camera-feature" aria-labelledby="cameraTranslationTitle">
             <div class="translation-camera-copy">
                 <p class="eyebrow">Camera translation</p>
@@ -101,14 +106,14 @@
                 <p class="translation-camera-intro">Point Via's camera at foreign text and see its translation layered over the original in real time, helping you navigate unfamiliar places with confidence.</p>
                 
                 <div class="translation-camera-points">
-                    
+
                     <div class="translation-camera-point">
-                        <span class="translation-camera-number" aria-hidden="true">01</span>
+                        <span class="translation-camera-number">01</span>
                         <p><strong>See it in context</strong><span>Translated words stay with the original text.</span></p>
                     </div>
 
                     <div class="translation-camera-point">
-                        <span class="translation-camera-number" aria-hidden="true">02</span>
+                        <span class="translation-camera-number">02</span>
                         <p><strong>Made for getting around</strong><span>Read menus, street signs, and transit information.</span></p>
                     </div>
 
@@ -124,7 +129,7 @@
                 <div class="translation-camera-scene" id="translationCameraScene">
                     <video class="translation-camera-video" id="translationCameraVideo" autoplay playsinline muted hidden></video>
                     <div class="translation-camera-prompt" id="translationCameraPrompt">
-                        <div class="translation-camera-icon" aria-hidden="true">
+                        <div class="translation-camera-icon">
                             
                             <!-- Camera icon SVG -->
                             <svg viewBox="0 0 24 24">
@@ -142,7 +147,7 @@
                 </div>
 
                 <div class="translation-camera-footer">
-                    <p id="translationCameraStatus" role="status" aria-live="polite">Your camera is off until you enable it.</p>
+                    <p id="translationCameraStatus" role="status">Your camera is off until you enable it.</p>
                     <button class="translation-camera-disable" id="disableTranslationCamera" type="button" hidden>Turn off</button>
                 </div>
 

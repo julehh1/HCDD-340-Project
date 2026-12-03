@@ -49,7 +49,6 @@
 
 
 <!--UPCOMING TRIP-->
-
     <section id="tripHero">
         <div class="trip-overlay">
             <div class="match-badge">Upcoming • 33 days</div>
@@ -137,45 +136,52 @@
 
         </div>
 
-        <!--ITINERARY ACTIONS-->
-        <div class="itinerary-actions" aria-label="Itinerary actions">
+<!--ITINERARY ACTIONS-->
+        <div class="itinerary-actions">
+            
             <button class="itinerary-action-button add-item-button" id="addItineraryItem" type="button">
-                <span aria-hidden="true">+</span>
+                <span>+</span>
                 Add new item
             </button>
+            
             <button class="itinerary-action-button ask-via-button" id="askViaForAddition" type="button">
                 Ask Via for a recommendation
             </button>
-        </div>
-        <p class="itinerary-action-status" id="itineraryActionStatus" role="status" aria-live="polite"></p>
 
-        <!--VIA SUGGESTION-->
+        </div>
+        <p class="itinerary-action-status" id="itineraryActionStatus" role="status"></p>
+
+
+
+<!--VIA SUGGESTION-->
         <div class="via-suggestion" id="viaSuggestion" aria-live="polite" hidden>
             <p class="suggestion-label">VIA · SUGGESTION</p>
             <h3 id="daySuggestionTitle">Take some time to explore Ortisei before dinner.</h3>
             <p id="daySuggestionText">Wander through the village and enjoy the mountain views.</p>
+            
             <div class="suggestion-actions">
                 <button class="suggestion-add-button" id="addViaRecommendation" type="button">Add recommendation</button>
                 <button class="suggestion-dismiss-button" id="dismissViaRecommendation" type="button">Not now</button>
             </div>
+
         </div>
 
-<!--MAP PREVIEW-->
 
+
+<!--MAP PREVIEW-->
         <div class="itinerary-map">
             <iframe
                 id="itineraryMap"
                 title="Map of Day 1 stops near Ortisei"
                 src="https://www.openstreetmap.org/export/embed.html?bbox=11.638%2C46.55%2C11.706%2C46.602&amp;layer=mapnik&amp;marker=46.5753%2C11.6717"
                 loading="lazy"></iframe>
-            <a class="map-label" id="itineraryMapLink" href="https://www.openstreetmap.org/?mlat=46.5753&amp;mlon=11.6717#map=14/46.5753/11.6717" target="_blank" rel="noopener noreferrer">
+            
+                <a class="map-label" id="itineraryMapLink" href="https://www.openstreetmap.org/?mlat=46.5753&amp;mlon=11.6717#map=14/46.5753/11.6717" target="_blank" rel="noopener noreferrer">
                 <span id="itineraryMapLabel">3 stops · 3.2 km on foot</span>
-                <span aria-hidden="true">Open map ↗</span>
+                <span>Open map ↗</span>
             </a>
+
         </div>
-
-
-
 
         </div>
 
@@ -187,21 +193,28 @@
 <dialog class="itinerary-dialog" id="itineraryItemDialog" aria-labelledby="itineraryDialogTitle">
     <form id="itineraryItemForm">
         <div class="itinerary-dialog-header">
+            
             <div>
                 <p class="itinerary-eyebrow" id="dialogDayLabel">DAY 1</p>
                 <h2 id="itineraryDialogTitle">Add an itinerary item</h2>
             </div>
+            
             <button class="dialog-close-button" id="closeItineraryDialog" type="button" aria-label="Close dialog">×</button>
         </div>
+
 
         <label class="itinerary-form-field" for="newItemTitle">
             Activity
             <input id="newItemTitle" name="title" type="text" maxlength="80" required>
         </label>
+
+
         <label class="itinerary-form-field" for="newItemTime">
             Time
             <input id="newItemTime" name="time" type="text" maxlength="32" value="Afternoon" required>
         </label>
+
+
         <label class="itinerary-form-field" for="newItemType">
             Type
             <select id="newItemType" name="type">
@@ -210,6 +223,8 @@
                 <option value="restaurant">Restaurant</option>
             </select>
         </label>
+
+
         <label class="itinerary-form-field" for="newItemDescription">
             <span class="itinerary-form-label">Details <span>Optional</span></span>
             <textarea id="newItemDescription" name="description" rows="3" maxlength="180"></textarea>
@@ -219,6 +234,7 @@
             <button class="dialog-cancel-button" id="cancelItineraryDialog" type="button">Cancel</button>
             <button class="dialog-submit-button" type="submit">Add to itinerary</button>
         </div>
+        
     </form>
 </dialog>
 

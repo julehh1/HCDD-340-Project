@@ -34,74 +34,90 @@
 
     </nav>
 
-    <!--PAGE TITLE-->
+
+
+<!--PAGE TITLE-->
     <main class="container trips-overview-page">
         <header id="tripOverviewHeader">
+
             <div>
                 <p class="eyebrow">Your journeys</p>
                 <h1>My Trips</h1>
                 <p>See what you’re planning, what’s booked, and what’s coming up.</p>
             </div>
-            <a class="trip-plan-link" href="chat.html">Plan a trip <span aria-hidden="true">→</span></a>
+
+            <a class="trip-plan-link" href="chat.html">Plan a trip <span>→</span></a>
         </header>
 
-        <!--TRIP SUMMARY-->
+<!--TRIP SUMMARY-->
         <section class="trip-overview-stats" aria-label="Trip summary">
+
             <div class="trip-overview-stat">
                 <span class="trip-stat-value" data-trip-count="all">1</span>
                 <span class="trip-stat-label">All trips</span>
             </div>
+
             <div class="trip-overview-stat">
                 <span class="trip-stat-value" data-trip-count="planning">0</span>
                 <span class="trip-stat-label">Planning</span>
             </div>
+
             <div class="trip-overview-stat">
                 <span class="trip-stat-value" data-trip-count="booked">1</span>
                 <span class="trip-stat-label">Booked</span>
             </div>
+
             <div class="trip-overview-stat">
                 <span class="trip-stat-value" data-trip-count="upcoming">1</span>
                 <span class="trip-stat-label">Upcoming</span>
             </div>
+
         </section>
 
-        <!--TRIP FILTERS-->
+<!--TRIP FILTERS-->
         <div class="trip-overview-toolbar">
             <h2 id="tripListHeading">All trips</h2>
+
             <div class="trip-overview-filters" role="group" aria-label="Filter trips by status">
                 <button type="button" data-trip-filter="all" aria-pressed="true">All trips</button>
                 <button type="button" data-trip-filter="planning" aria-pressed="false">Planning</button>
                 <button type="button" data-trip-filter="booked" aria-pressed="false">Booked</button>
                 <button type="button" data-trip-filter="upcoming" aria-pressed="false">Upcoming</button>
             </div>
+
         </div>
 
-        <!--TRIP LIST-->
+<!--TRIP LIST-->
         <div class="trip-overview-list" id="tripOverviewList" aria-live="polite">
             <a class="trip-overview-card" href="trips.html" data-trip-status="booked upcoming">
                 <img class="trip-overview-image" src="../images/dolomites.png" alt="Mountain landscape in the Dolomites">
+                
                 <div class="trip-overview-details">
+                    
                     <div class="trip-overview-badges">
                         <span class="trip-status-badge booked">Booked</span>
                         <span class="trip-status-badge upcoming">Upcoming · 33 days</span>
                     </div>
+                    
                     <h2>Dolomites, trail by trail</h2>
                     <p class="trip-overview-location">Ortisei, Italy</p>
+                    
                     <div class="trip-overview-meta">
                         <span>Jun 12–19</span>
                         <span>7 days</span>
                         <span>2 travelers</span>
                     </div>
-                    <span class="trip-overview-view">View trip <span aria-hidden="true">→</span></span>
+                    
+                    <span class="trip-overview-view">View trip <span>→</span></span>
                 </div>
             </a>
         </div>
 
-        <!--EMPTY STATE-->
+<!--EMPTY STATE-->
         <section class="trip-overview-empty" id="tripOverviewEmpty" hidden>
             <h2>No trips in this category yet</h2>
             <p>Start planning your next getaway with Via and it’ll show up here.</p>
-            <a href="chat.html">Plan a trip <span aria-hidden="true">→</span></a>
+            <a href="chat.html">Plan a trip <span>→</span></a>
         </section>
     </main>
 </body>

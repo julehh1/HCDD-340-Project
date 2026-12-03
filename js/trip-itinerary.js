@@ -179,7 +179,6 @@ const createItineraryRow = (activity, dayIndex) => {
     menuTrigger.setAttribute("aria-label", `More options for ${activity.title}`);
     const menuDots = document.createElement("span");
     menuDots.textContent = "⋯";
-    menuDots.setAttribute("aria-hidden", "true");
     menuTrigger.append(menuDots);
 
     const activityMenu = document.createElement("div");
