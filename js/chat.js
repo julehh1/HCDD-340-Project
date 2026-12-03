@@ -21,8 +21,8 @@ const initialMessages = [
         text: "The Dolomites are perfect for you. I’d mix iconic ridge walks, a quiet lake day, and cozy rifugios with mountain views.\n\nFly into Venice from $486, then stay in Ortisei for easy access to the best trails.",
         time: "10:25 AM",
         offers: [
-            { icon: "flight", title: "Newark (EWR) → Venice (VCE)", details: "1 stop, round trip", price: "$486" },
-            { icon: "stay", title: "Alpine Lodge Ortisei", details: "6 nights, breakfast included", price: "$486" }
+            { icon: "flight", title: "Newark (EWR) → Venice (VCE)", details: "1 stop · Round trip", price: "$486" },
+            { icon: "flight", title: "New York (JFK) → Venice (VCE)", details: "1 stop · Round trip", price: "$512" }
         ]
     }
 ];
@@ -128,7 +128,9 @@ const createMessageElement = (message) => {
     if (message.role === "assistant") {
         const avatar = document.createElement("img");
         avatar.className = "chat-avatar";
-        avatar.src = "../images/app%20logo.png";
+        avatar.src = chatConversation
+            ? "../images/app%20logo.png"
+            : "../images/white%20app%20logo.png";
         avatar.alt = "";
         article.append(avatar);
     }
@@ -158,6 +160,13 @@ const createMessageElement = (message) => {
     if (message.offers && message.offers.length) {
         const offers = document.createElement("div");
         offers.className = "chat-offers";
+        const heading = document.createElement("p");
+        heading.className = "chat-offers-heading";
+        heading.textContent = message.offers.every((offer) => offer.icon === "flight")
+            ? "Recommended flights"
+            : "Recommended picks";
+        offers.setAttribute("aria-label", heading.textContent);
+        offers.append(heading);
         message.offers.forEach((offer) => {
             const card = document.createElement("div");
             card.className = "chat-offer";

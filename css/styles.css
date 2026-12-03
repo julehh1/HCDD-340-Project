@@ -84,7 +84,7 @@ nav {
 
 .menu { /*navbar button group*/
     display: flex;
-    gap: 24px;
+    gap: 40px;
 
     list-style: none;
     margin: 0;
@@ -108,10 +108,13 @@ nav {
     text-decoration: none;
 }
 
-.menu a::before {
-    content: "";
+.menu a > img {
+    display: block;
     width: 50px;
     height: 50px;
+    padding: 9px;
+    box-sizing: border-box;
+    object-fit: contain;
     background: #EFEFEF;
     border-radius: 16px;
 }
@@ -132,7 +135,7 @@ nav {
     color: #728b83;
 }
 
-.menu a:hover::before {
+.menu a:hover > img {
     background: rgba(158, 212, 158, 0.5);
 }
 

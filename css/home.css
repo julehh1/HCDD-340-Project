@@ -64,7 +64,6 @@
 }
 
 
-/* EXPLORE NEARBY */
 /* ------------------EXPLORE card---------------------- */
 
 .home-explore-heading {
@@ -187,20 +186,23 @@
 }
 
 
-/* TRAVEL ESSENTIALS */
 /* ------------------TRAVEL ESSENTIALS card---------------------- */
+
+#homeEssentials {
+    padding: 0;
+    background: transparent;
+}
 
 .tiles {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--card-gap);
+    grid-template-columns: repeat(4, 80px);
+    justify-content: space-between;
+    width: 100%;
+    max-width: 368px;
+    gap: var(--card-gap) 0;
+    margin: var(--card-gap) 0 0;
     padding: 0;
     list-style: none;
-    margin: var(--card-gap) 0 0;
-}
-
-.tiles li {
-    min-width: 0;
 }
 
 .essential-link {
@@ -216,13 +218,20 @@
 }
 
 .tile {
-    width: 80px;
-    max-width: 100%;
+    display: grid;
+    place-items: center;
+    width: 100%;
     aspect-ratio: 1;
-    border: 1px dashed #b9c9c0;
     border-radius: 18px;
     background: #dce6e6;
     transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.tile img {
+    display: block;
+    width: 62%;
+    height: 62%;
+    object-fit: contain;
 }
 
 .essential-link:hover .tile,
@@ -249,7 +258,8 @@
     background: #e6e0f2;
 }
 
-/* VIA RECOMMENDATION */
+
+
 /* ------------------VIA AI suggestion card---------------------- */
 
 .via-suggestion {
@@ -264,31 +274,27 @@
     text-decoration: none;
 }
 
+
+
+
+
 /*MOBILE*/
 
-/* PAGE TITLE */
 #homeHeader         {grid-column: 1 / -1;}
-
-/* VIA CHAT PREVIEW */
 #homeChat           {grid-column: 1 / -1;}
-
-/* VIA'S PICK FOR YOU */
 #homePick           {grid-column: 1 / -1;}
-
-/* EXPLORE NEARBY */
 #homeExplore        {grid-column: 1 / -1;}
-
-/* TRAVEL ESSENTIALS */
 #homeEssentials     {grid-column: 1 / -1;}
-
-/* VIA RECOMMENDATION */
 #homeNotice         {grid-column: 1 / -1;}
 
-/*Computer*/
+
+
+
+/*DESKTOP*/
 @media (min-width: 1100px) {
 
     #homeChat       {grid-column: 1 / 8; grid-row: 2 / 4;}
-    #homeEssentials {grid-column: 1 / 8; grid-row: 4 / 6;}
+    #homeEssentials {grid-column: 1 / 8; grid-row: 4 / 6; margin-top: -72px;}
     #homePick       {grid-column: 8 / -1; grid-row: 2;}
     #homeExplore    {grid-column: 8 / -1; grid-row: 3;}
     #homeNotice     {grid-column: 8 / -1; grid-row: 4;}
@@ -296,7 +302,8 @@
 
 @media (max-width: 599px) {
     .tiles {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(2, 80px);
+        max-width: 176px;
     }
 }
 
