@@ -189,6 +189,11 @@
     color: #806b4e;
 }
 
+.trip-status-badge.planning {
+    background: #e7eee9;
+    color: #426e63;
+}
+
 .trip-overview-details h2 {
     margin: 16px 0 4px;
     font-size: 24px;

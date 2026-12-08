@@ -6,7 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="stylesheet" href="../css/plan.css">
+    <link rel="stylesheet" href="../css/trips.css">
     <script src="../js/plan.js" defer></script>
+    <script src="../js/plan-itinerary.js" defer></script>
     <script src="../js/site-nav.js" defer></script>
     <title>Plan manually | Via</title>
 
@@ -74,6 +76,13 @@
                     <textarea id="tripInterests" name="interests" maxlength="300" rows="4" placeholder="Interests, travel style, or things to avoid"></textarea>
                 </div>
             </form>
+
+            <div class="plan-actions">
+                <button class="plan-add-trip-button" id="addToMyTrips" type="button">
+                    Add to my trips <span aria-hidden="true">→</span>
+                </button>
+                <p class="plan-add-trip-status" id="addToMyTripsStatus" role="status"></p>
+            </div>
         </section>
 
         <section class="manual-plan-card plan-advice-card">
@@ -99,7 +108,112 @@
             </form>
             <p class="plan-advice-status" id="planAdviceStatus" role="status"></p>
         </section>
+
+        <section class="manual-plan-card plan-itinerary-card" id="planItineraryCard">
+            <div class="itinerary-header">
+                <div>
+                    <p class="eyebrow">Your itinerary</p>
+                    <h2>Plan Your Daily Itinerary</h2>
+                    <p class="manual-plan-hint">Build your trip day by day. Add activities, stays, and restaurants to each day, then save everything to My Trips.</p>
+                </div>
+            </div>
+
+            <div class="days" role="tablist" aria-label="Trip itinerary by day">
+                <button class="day active" id="day1Tab" type="button" role="tab" aria-selected="true" aria-controls="dayItineraryPanel" tabindex="0" data-day="0">Day 1</button>
+                <button class="day" id="day2Tab" type="button" role="tab" aria-selected="false" aria-controls="dayItineraryPanel" tabindex="-1" data-day="1">Day 2</button>
+                <button class="day" id="day3Tab" type="button" role="tab" aria-selected="false" aria-controls="dayItineraryPanel" tabindex="-1" data-day="2">Day 3</button>
+                <button class="day" id="day4Tab" type="button" role="tab" aria-selected="false" aria-controls="dayItineraryPanel" tabindex="-1" data-day="3">Day 4</button>
+                <button class="day" id="day5Tab" type="button" role="tab" aria-selected="false" aria-controls="dayItineraryPanel" tabindex="-1" data-day="4">Day 5</button>
+                <button class="day" id="day6Tab" type="button" role="tab" aria-selected="false" aria-controls="dayItineraryPanel" tabindex="-1" data-day="5">Day 6</button>
+                <button class="day" id="day7Tab" type="button" role="tab" aria-selected="false" aria-controls="dayItineraryPanel" tabindex="-1" data-day="6">Day 7</button>
+            </div>
+
+            <div class="day-itinerary-panel" id="dayItineraryPanel" role="tabpanel" aria-labelledby="day1Tab" tabindex="0">
+                <div class="day-plan-header">
+                    <p class="itinerary-eyebrow" id="dayPlanEyebrow">DAY 1</p>
+                    <h3 id="dayPlanTitle">Day 1</h3>
+                </div>
+
+                <div class="itinerary-list" id="itineraryList" aria-live="polite"></div>
+
+                <div class="itinerary-actions">
+                    <button class="itinerary-action-button add-item-button" id="addItineraryItem" type="button">
+                        <span>+</span>
+                        Add new item
+                    </button>
+                    <button class="itinerary-action-button ask-via-button" id="askViaForAddition" type="button">
+                        Ask Via for a recommendation
+                    </button>
+                </div>
+                <p class="itinerary-action-status" id="itineraryActionStatus" role="status"></p>
+
+                <div class="via-suggestion" id="viaSuggestion" aria-live="polite" hidden>
+                    <p class="suggestion-label">VIA · SUGGESTION</p>
+                    <h3 id="daySuggestionTitle">Via has a suggestion for this day</h3>
+                    <p id="daySuggestionText">Tap "Add recommendation" to save it to your itinerary.</p>
+                    <div class="suggestion-actions">
+                        <button class="suggestion-add-button" id="addViaRecommendation" type="button">Add recommendation</button>
+                        <button class="suggestion-dismiss-button" id="dismissViaRecommendation" type="button">Not now</button>
+                    </div>
+                </div>
+
+                <div class="itinerary-map">
+                    <iframe
+                        id="itineraryMap"
+                        title="Map of Day 1 stops"
+                        src="https://www.openstreetmap.org/export/embed.html?bbox=11.638%2C46.55%2C11.706%2C46.602&amp;layer=mapnik&amp;marker=46.5753%2C11.6717"
+                        loading="lazy"></iframe>
+                    <a class="map-label" id="itineraryMapLink" href="#" target="_blank" rel="noopener noreferrer">
+                        <span id="itineraryMapLabel">No stops yet</span>
+                        <span>Open map ↗</span>
+                    </a>
+                </div>
+            </div>
+        </section>
     </main>
+<!-- ADD ITINERARY ITEM DIALOG -->
+<dialog class="itinerary-dialog" id="itineraryItemDialog" aria-labelledby="itineraryDialogTitle">
+    <form id="itineraryItemForm">
+        <div class="itinerary-dialog-header">
+            <div>
+                <p class="itinerary-eyebrow" id="dialogDayLabel">DAY 1</p>
+                <h2 id="itineraryDialogTitle">Add an itinerary item</h2>
+            </div>
+            <button class="dialog-close-button" id="closeItineraryDialog" type="button" aria-label="Close dialog">×</button>
+        </div>
+
+        <label class="itinerary-form-field" for="newItemTitle">
+            Activity
+            <input id="newItemTitle" name="title" type="text" maxlength="80" required>
+        </label>
+
+        <label class="itinerary-form-field" for="newItemTime">
+            Time
+            <input id="newItemTime" name="time" type="text" maxlength="32" value="Afternoon" required>
+        </label>
+
+        <label class="itinerary-form-field" for="newItemType">
+            Type
+            <select id="newItemType" name="type">
+                <option value="activity">Activity</option>
+                <option value="stay">Stay</option>
+                <option value="restaurant">Restaurant</option>
+            </select>
+        </label>
+
+        <label class="itinerary-form-field" for="newItemDescription">
+            <span class="itinerary-form-label">Details <span>Optional</span></span>
+            <textarea id="newItemDescription" name="description" rows="3" maxlength="180"></textarea>
+        </label>
+
+        <div class="itinerary-dialog-actions">
+            <button class="dialog-cancel-button" id="cancelItineraryDialog" type="button">Cancel</button>
+            <button class="dialog-submit-button" type="submit">Add to itinerary</button>
+        </div>
+
+    </form>
+</dialog>
+
 </body>
 
 </html>

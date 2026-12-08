@@ -99,3 +99,71 @@ adviceForm.addEventListener("submit", async (event) => {
         questionInput.focus({ preventScroll: true });
     }
 });
+
+// --------------------------ADD TO MY TRIPS--------------------------
+const addToMyTripsButton = document.querySelector("#addToMyTrips");
+const addToMyTripsStatus = document.querySelector("#addToMyTripsStatus");
+const tripDestination = document.querySelector("#tripDestination");
+
+const getFormValue = (name, fallback = "") => {
+    const value = tripDetailsForm.elements[name];
+    return value ? String(value.value || "").trim() : fallback;
+};
+
+const getStoredTrips = () => {
+    try {
+        return JSON.parse(localStorage.getItem("via_trips") || "[]");
+    } catch {
+        return [];
+    }
+};
+
+const saveTrip = (trip) => {
+    const trips = getStoredTrips();
+    trips.push(trip);
+    try {
+        localStorage.setItem("via_trips", JSON.stringify(trips));
+    } catch {
+        // Storage unavailable; trip cannot be persisted.
+    }
+    return trips;
+};
+
+addToMyTripsButton.addEventListener("click", () => {
+    addToMyTripsStatus.textContent = "";
+    addToMyTripsStatus.style.color = "";
+
+    const destination = getFormValue("destination");
+    if (!destination) {
+        addToMyTripsStatus.textContent = "Please enter a destination before adding the trip.";
+        addToMyTripsStatus.style.color = "#a44c3d";
+        tripDestination.focus({ preventScroll: true });
+        return;
+    }
+
+    const dayPlans = typeof window.planItinerary !== "undefined"
+        ? window.planItinerary.getDayPlans()
+        : [];
+
+    const trip = {
+        id: `trip-${Date.now()}`,
+        createdAt: new Date().toISOString(),
+        destination,
+        departure: getFormValue("departure"),
+        dates: getFormValue("dates"),
+        travelers: getFormValue("travelers") || "1",
+        budget: getFormValue("budget"),
+        interests: getFormValue("interests"),
+        status: "planning",
+        dayPlans
+    };
+
+    saveTrip(trip);
+
+    addToMyTripsStatus.textContent = `“${destination}” added to My Trips.`;
+    addToMyTripsStatus.style.color = "var(--green-dark)";
+
+    setTimeout(() => {
+        location.href = "my-trips.html";
+    }, 800);
+});
