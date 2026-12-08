@@ -42,7 +42,6 @@
     <div class="container">
     <header id="homeHeader">
                 <div>
-                    <p class="eyebrow">Your AI travel companion</p>
                     <h1>You dream it. Via plans it.</h1>
                 </div>
 
@@ -70,43 +69,6 @@
                         </div>
                     </article>
 
-                    <article class="chat-message user">
-                        
-                        <div class="chat-message-body">
-                            <div class="user-message">I want to use my 2 weeks PTO somewhere fun with hiking.</div>
-                            <time>You · 10:25 AM</time>
-                        
-                        </div>
-                    </article>
-
-                    <article class="chat-message assistant">
-                        <img class="chat-avatar" src="../images/white%20app%20logo.png" alt="">
-
-                        <div class="chat-message-body">
-                            <p class="chat-sender">Via</p>
-
-                            <div class="message">
-                                The Dolomites are perfect for you. I’d mix iconic ridge walks, a quiet lake day, and cozy rifugios with mountain views.
-                                Fly into Venice from $486, then stay in Ortisei for easy access to the best trails.
-                                <div class="chat-offers">
-                                    <p class="chat-offers-heading">Recommended flights</p>
-                                    
-                                    <div class="chat-offer">
-                                        <span class="chat-offer-icon flight"></span>
-                                        <span class="chat-offer-details">Newark (EWR) → Venice (VCE)<small>1 stop · Round trip</small></span>
-                                        <strong>$486</strong>
-                                    </div>
-                                    
-                                    <div class="chat-offer">
-                                        <span class="chat-offer-icon flight"></span>
-                                        <span class="chat-offer-details">New York (JFK) → Venice (VCE)<small>1 stop · Round trip</small></span>
-                                        <strong>$512</strong>
-                                    
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
                 </div>
 
                 <div class="chat-composer">
@@ -120,7 +82,7 @@
 
                     <form class="chat-input-row" id="chatForm">
                         <button class="chat-attach" type="button" aria-label="Add to your message">+</button>
-                        <input id="chatInput" type="text" aria-label="Message Via" placeholder="Ask Via to plan anything...">
+                        <input id="chatInput" type="text" maxlength="2000" aria-label="Message Via" placeholder="Ask Via to plan anything...">
                         <button class="chat-send" type="submit" aria-label="Send message">→</button>
                     </form>
 

@@ -7,28 +7,11 @@ const chatConversation = document.querySelector("#chatConversation");
 
 
 
-// --------------------------DEFAULT PROMPT RESPONSES AND MESSAGES--------------------------
-const promptResponses = new Map([
-    ["Surprise me", "Surprise pick: spend five days in the Dolomites, with a sunrise hike at Seceda and a relaxed afternoon by Lago di Braies."],
-    ["Find a trip under $2,000", "I’ll keep the trip under $2,000. The Dolomites can fit your budget with an early flight to Venice and a cozy guesthouse in Ortisei."],
-    ["Plan a trip under 7 days", "A six-day Dolomites trip gives you time for two scenic hikes, a lake day, and a relaxed evening in Ortisei."],
-    ["Plan a weekend trip", "For a weekend escape, try two nights in the Dolomites: arrive in Venice Friday, hike near Ortisei Saturday, and enjoy a slower Sunday by the lake."]
-]);
-
-const historyStorageKey = "via-chat-history-v1";
+// --------------------------CHAT MESSAGES--------------------------
+const historyStorageKey = "via-chat-history-v2";
 
 const initialMessages = [
-    { role: "assistant", text: "Tell me where you want to go—or simply how you want to feel.", time: "10:24 AM" },
-    { role: "user", text: "I want to use my 2 weeks PTO to go somewhere fun. I want to relax, but I also still want to do some hiking and scenic traveling. Where should I go?", time: "You · 10:25 AM" },
-    {
-        role: "assistant",
-        text: "The Dolomites are perfect for you. I’d mix iconic ridge walks, a quiet lake day, and cozy rifugios with mountain views.\n\nFly into Venice from $486, then stay in Ortisei for easy access to the best trails.",
-        time: "10:25 AM",
-        offers: [
-            { icon: "flight", title: "Newark (EWR) → Venice (VCE)", details: "1 stop · Round trip", price: "$486" },
-            { icon: "flight", title: "New York (JFK) → Venice (VCE)", details: "1 stop · Round trip", price: "$512" }
-        ]
-    }
+    { role: "assistant", text: "Tell me where you want to go—or simply how you want to feel." }
 ];
 
 
@@ -44,7 +27,7 @@ const createId = () => `${Date.now().toString(36)}-${Math.random().toString(36).
 
 const createInitialSession = () => ({
     id: createId(),
-    title: "Dolomites PTO trip",
+    title: "New chat",
     createdAt: Date.now(),
     updatedAt: Date.now(),
     messages: initialMessages.slice()
@@ -258,6 +241,7 @@ const renderHistoryList = () => {
             const button = document.createElement("button");
             button.type = "button";
             button.dataset.sessionId = session.id;
+            button.disabled = chatIsBusy;
             if (session.id === activeSessionId) {
                 button.setAttribute("aria-current", "true");
             }
@@ -309,47 +293,112 @@ const appendHomeMessage = (role, text) => {
     const article = createMessageElement({ role, text });
     chatThread.append(article);
     scrollToLatestMessage();
+    return article;
 };
 
-const sendMessage = (text) => {
+let homeMessages = initialMessages.slice();
+let chatIsBusy = false;
+
+const setChatBusy = (busy) => {
+    chatIsBusy = busy;
+    chatInput.disabled = busy;
+    chatForm.querySelector('[type="submit"]').disabled = busy;
+    promptButtons.forEach((button) => {
+        button.disabled = busy;
+    });
+    document.querySelectorAll("#chatHistoryToggle, #chatNewChat, #chatHistoryList button").forEach((button) => {
+        button.disabled = busy;
+    });
+    chatForm.setAttribute("aria-busy", String(busy));
+};
+
+const getApiMessages = (messages) => messages
+    .filter((message, index) => !(index === 0 && message.role === "assistant"))
+    .slice(-20)
+    .map(({ role, text }) => ({ role, text }));
+
+const sendMessage = async (text) => {
     const prompt = text.trim();
-    if (!prompt) {
+    if (!prompt || chatIsBusy) {
         return;
     }
 
-    const response = promptResponses.get(prompt) ||
-        "I can help plan that. Share your departure city, dates, and budget, and I’ll tailor a trip around them.";
+    const userMessage = { role: "user", text: prompt, time: `You · ${formatTime()}` };
+    let session;
 
     if (chatConversation) {
-        const session = getActiveSession();
+        session = getActiveSession();
         if (!session) {
             console.error("No active Via chat session is available.");
             setHistoryStatus("Unable to open the current conversation.");
             return;
         }
 
-        session.messages.push({ role: "user", text: prompt, time: `You · ${formatTime()}` });
+        session.messages.push(userMessage);
         if (session.title === "New chat" && session.messages.filter((message) => message.role === "user").length === 1) {
             const normalizedPrompt = prompt.replace(/\s+/g, " ").trim();
             session.title = normalizedPrompt.length > 36
                 ? `${normalizedPrompt.slice(0, 33)}...`
                 : normalizedPrompt;
         }
-        session.messages.push({ role: "assistant", text: response, time: formatTime() });
         session.updatedAt = Date.now();
         renderSession(session);
-        scrollToLatestMessage();
         renderHistoryList();
         saveHistory();
     } else {
+        homeMessages.push(userMessage);
         appendHomeMessage("user", prompt);
-        appendHomeMessage("assistant", response);
+    }
+
+    setChatBusy(true);
+    const thinkingMessage = appendHomeMessage("assistant", "Via is thinking...");
+
+    try {
+        const messages = chatConversation ? session.messages : homeMessages;
+        const response = await fetch("/api/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ messages: getApiMessages(messages) })
+        });
+        let result;
+        try {
+            result = await response.json();
+        } catch {
+            throw new Error("Via's server returned an invalid response. Make sure it is running and try again.");
+        }
+        if (!response.ok) {
+            throw new Error(result?.error || "Via couldn't get a reply. Please try again.");
+        }
+        if (typeof result?.reply !== "string" || !result.reply.trim()) {
+            throw new Error("Via received an empty reply. Please try again.");
+        }
+
+        const assistantMessage = { role: "assistant", text: result.reply.trim(), time: formatTime() };
+        if (chatConversation) {
+            session.messages.push(assistantMessage);
+            session.updatedAt = Date.now();
+            renderSession(session);
+            renderHistoryList();
+            saveHistory();
+        } else {
+            homeMessages.push(assistantMessage);
+            appendHomeMessage("assistant", assistantMessage.text);
+        }
+    } catch (error) {
+        console.error("Unable to get a Via response.", error);
+        const detail = error instanceof Error ? error.message : "Please try again.";
+        appendHomeMessage("assistant", `Sorry, I couldn't connect to Via. ${detail}`);
+    } finally {
+        thinkingMessage.remove();
+        setChatBusy(false);
     }
 };
 
 chatForm.addEventListener("submit", (event) => {
     event.preventDefault();
-    sendMessage(chatInput.value);
+    if (chatInput.value.trim() && !chatIsBusy) {
+        void sendMessage(chatInput.value);
+    }
     chatInput.value = "";
     chatInput.focus({ preventScroll: true });
 });
@@ -419,6 +468,6 @@ if (chatConversation) {
 //-------------------------- HANDLE SUGGESTED PROMPTS--------------------------
 promptButtons.forEach((button) => {
     button.addEventListener("click", () => {
-        sendMessage(button.dataset.prompt);
+        void sendMessage(button.dataset.prompt);
     });
 });
