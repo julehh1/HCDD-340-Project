@@ -65,6 +65,71 @@ nav {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: block;
+    background: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.site-header > nav {
+    position: static;
+    z-index: auto;
+    box-shadow: none;
+}
+
+.essentials-nav {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 32px;
+    min-height: 48px;
+    padding: 8px 50px;
+    border-top: 1px solid #e8eeea;
+    background: #f7f9f8;
+}
+
+.essentials-nav-list {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.essentials-nav-list a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    border-radius: 12px;
+    color: var(--green-dark);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.essentials-nav-list img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+}
+
+.essentials-nav-list a:hover,
+.essentials-nav-list a:focus-visible,
+.essentials-nav-list a[aria-current="page"] {
+    background: #e6eeea;
+}
+
+.essentials-nav-list a:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 2px;
+}
+
 .logo {
     display: inline-flex;
     align-items: center;
@@ -256,6 +321,28 @@ small {
         flex-wrap: wrap;
         gap: 8px;
         padding: 16px;
+    }
+
+    .essentials-nav {
+        flex-direction: column;
+        gap: 4px;
+        padding: 8px 16px;
+    }
+
+    .essentials-nav-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+        gap: 4px;
+    }
+
+    .essentials-nav-list a {
+        box-sizing: border-box;
+        justify-content: flex-start;
+        width: 100%;
+        padding: 5px 8px;
+        gap: 6px;
+        font-size: 12px;
     }
 
     .menu {
