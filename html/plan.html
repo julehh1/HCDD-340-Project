@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/plan.css">
+    <script src="../js/plan.js" defer></script>
+    <script src="../js/site-nav.js" defer></script>
+    <title>Plan manually | Via</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <nav>
+        <a class="logo" href="index.html">
+            <img src="../images/via-logo-transparent.png" alt="">
+            <span>Via</span>
+        </a>
+        <ul class="menu">
+            <li><a href="chat.html"><img src="../images/icon.via.png" alt=""><span>Chat</span></a></li>
+            <li><a href="my-trips.html"><img src="../images/icon.trips.png" alt=""><span>My Trips</span></a></li>
+            <li><a href="explore.html"><img src="../images/icon.explore.png" alt=""><span>Explore</span></a></li>
+            <li><a href="profile.html"><img src="../images/icon.profile.png" alt=""><span>Profile</span></a></li>
+        </ul>
+    </nav>
+
+    <main class="container manual-plan-page">
+        <header class="manual-plan-header">
+            <div>
+                <p class="eyebrow">Your trip, your way</p>
+                <h1>Plan manually</h1>
+                <p>Add whatever details you know, then ask Via for suggestions as you plan.</p>
+            </div>
+        </header>
+
+        <section class="manual-plan-card">
+            <h2>Trip details</h2>
+            <p class="manual-plan-hint">You can leave anything undecided and update it later.</p>
+
+            <form class="manual-plan-fields" id="manualTripForm">
+                <div class="plan-field">
+                    <label for="tripDestination">Where do you want to go?</label>
+                    <input id="tripDestination" name="destination" type="text" maxlength="100" placeholder="A city, country, or region">
+                </div>
+
+                <div class="plan-field">
+                    <label for="tripDeparture">Where will you leave from?</label>
+                    <input id="tripDeparture" name="departure" type="text" maxlength="100" placeholder="City or airport">
+                </div>
+
+                <div class="plan-field">
+                    <label for="tripDates">When are you going?</label>
+                    <input id="tripDates" name="dates" type="text" maxlength="100" placeholder="Dates or how flexible you are">
+                </div>
+
+                <div class="plan-field-row">
+                    <div class="plan-field">
+                        <label for="tripTravelers">Travelers</label>
+                        <input id="tripTravelers" name="travelers" type="number" min="1" max="20" value="1">
+                    </div>
+                    <div class="plan-field">
+                        <label for="tripBudget">Budget</label>
+                        <input id="tripBudget" name="budget" type="text" maxlength="50" placeholder="e.g. $2,000">
+                    </div>
+                </div>
+
+                <div class="plan-field">
+                    <label for="tripInterests">What do you want to do?</label>
+                    <textarea id="tripInterests" name="interests" maxlength="300" rows="4" placeholder="Interests, travel style, or things to avoid"></textarea>
+                </div>
+            </form>
+        </section>
+
+        <section class="manual-plan-card plan-advice-card">
+            <div class="plan-advice-heading">
+                <div>
+                    <p class="eyebrow">Via assistant</p>
+                    <h2>Ask for advice</h2>
+                </div>
+            </div>
+            <p class="manual-plan-hint">Via will use your trip details as context. Ask about destinations, timing, activities, packing, or anything else.</p>
+
+            <div class="plan-advice-thread" id="planAdviceThread" aria-live="polite" aria-label="Trip planning advice">
+                <article class="plan-advice-message assistant">
+                    <span class="plan-advice-sender">Via</span>
+                    <p>Tell me what you’re planning, then ask me anything you’d like advice on.</p>
+                </article>
+            </div>
+
+            <form class="plan-advice-form" id="planAdviceForm">
+                <label for="planQuestion">What would you like advice on?</label>
+                <textarea id="planQuestion" name="question" maxlength="800" rows="3" required placeholder="For example: What area should I stay in if I want easy hikes?"></textarea>
+                <button class="plan-advice-submit" type="submit">Ask Via <span aria-hidden="true">→</span></button>
+            </form>
+            <p class="plan-advice-status" id="planAdviceStatus" role="status"></p>
+        </section>
+    </main>
+</body>
+
+</html>

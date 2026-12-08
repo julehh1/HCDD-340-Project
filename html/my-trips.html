@@ -47,7 +47,7 @@
                 <p>See what you’re planning, what’s booked, and what’s coming up.</p>
             </div>
 
-            <a class="trip-plan-link" href="chat.html">Plan a trip <span>→</span></a>
+            <button class="trip-plan-link" type="button" data-open-plan-choice aria-haspopup="dialog" aria-controls="planChoiceLayer">Plan a trip <span>→</span></button>
         </header>
 
 <!--TRIP SUMMARY-->
@@ -118,9 +118,33 @@
         <section class="trip-overview-empty" id="tripOverviewEmpty" hidden>
             <h2>No trips in this category yet</h2>
             <p>Start planning your next getaway with Via and it’ll show up here.</p>
-            <a href="chat.html">Plan a trip <span>→</span></a>
+            <button class="trip-plan-link" type="button" data-open-plan-choice aria-haspopup="dialog" aria-controls="planChoiceLayer">Plan a trip <span>→</span></button>
         </section>
     </main>
+
+    <div class="plan-choice-layer" id="planChoiceLayer" hidden>
+        <button class="plan-choice-backdrop" type="button" data-close-plan-choice aria-label="Close trip planning options" tabindex="-1"></button>
+        <section class="plan-choice-dialog" role="dialog" aria-modal="true" aria-labelledby="planChoiceTitle">
+            <header class="plan-choice-dialog-header">
+                <div>
+                    <p class="eyebrow">Start a new trip</p>
+                    <h2 id="planChoiceTitle">How would you like to plan?</h2>
+                </div>
+                <button class="plan-choice-close" type="button" data-close-plan-choice aria-label="Close">×</button>
+            </header>
+            <p class="plan-choice-intro">Choose the planning style that works for you.</p>
+            <div class="plan-choice-options">
+                <a class="plan-choice-option" href="chat.html">
+                    <span class="plan-choice-option-title">Plan with Via <span aria-hidden="true">→</span></span>
+                    <span>Talk through your ideas with Via and build a trip together.</span>
+                </a>
+                <a class="plan-choice-option" href="plan.html">
+                    <span class="plan-choice-option-title">Plan a Trip <span aria-hidden="true">→</span></span>
+                    <span>Enter your trip details and ask Via for advice when you need it.</span>
+                </a>
+            </div>
+        </section>
+    </div>
 </body>
 
 </html>

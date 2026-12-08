@@ -1,0 +1,171 @@
+.manual-plan-page {
+    align-content: start;
+}
+
+.manual-plan-header {
+    grid-column: 1 / -1;
+    align-items: flex-end;
+}
+
+.manual-plan-header h1 {
+    margin: 0 0 8px;
+}
+
+.manual-plan-header p:last-child {
+    margin: 0;
+    color: #728b83;
+}
+
+.manual-plan-card {
+    grid-column: span 6;
+    align-self: start;
+}
+
+.manual-plan-card h2 {
+    margin: 0 0 8px;
+    font-size: 24px;
+}
+
+.manual-plan-hint {
+    margin: 0 0 20px;
+    color: #728b83;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.manual-plan-fields,
+.plan-advice-form {
+    display: grid;
+    gap: 16px;
+}
+
+.plan-field,
+.plan-advice-form {
+    display: grid;
+    gap: 8px;
+}
+
+.plan-field label,
+.plan-advice-form label {
+    color: var(--green-dark);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.plan-field-row {
+    display: grid;
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+    gap: 16px;
+}
+
+.plan-field input,
+.plan-field textarea,
+.plan-advice-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid #d5e0da;
+    border-radius: 12px;
+    background: #fbfcfb;
+    color: var(--green-dark);
+    font: inherit;
+}
+
+.plan-field textarea,
+.plan-advice-form textarea {
+    resize: vertical;
+}
+
+.plan-field input:focus,
+.plan-field textarea:focus,
+.plan-advice-form textarea:focus {
+    border-color: var(--green);
+    outline: 2px solid rgba(93, 123, 112, 0.2);
+}
+
+.plan-advice-heading .eyebrow {
+    margin-bottom: 4px;
+}
+
+.plan-advice-thread {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 330px;
+    min-height: 150px;
+    margin-bottom: 18px;
+    padding: 14px;
+    overflow-y: auto;
+    border: 1px solid #e1e9e4;
+    border-radius: 16px;
+    background: #f7f9f8;
+}
+
+.plan-advice-message {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    max-width: 90%;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: white;
+    color: var(--green-dark);
+}
+
+.plan-advice-message.user {
+    align-self: flex-end;
+    background: #e7eee9;
+}
+
+.plan-advice-message p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+}
+
+.plan-advice-sender {
+    color: #728b83;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.plan-advice-form button {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 18px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--green-dark);
+    color: white;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.plan-advice-form button:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+.plan-advice-status {
+    min-height: 1.2em;
+    margin: 10px 0 0;
+    color: #a44c3d;
+    font-size: 13px;
+}
+
+@media (max-width: 767px) {
+    .manual-plan-card {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 420px) {
+    .plan-field-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

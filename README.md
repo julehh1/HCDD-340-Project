@@ -26,3 +26,7 @@ on the server and is not included in browser code.
 
 Do not commit or share `.env`. The chat needs a valid Gemini API key and an
 available API quota. To stop the local server, press `Ctrl+C` in its terminal.
+
+On the My Trips page, **Plan a trip** opens choices for chatting with Via or
+planning manually. The manual planning page accepts trip details and sends
+advice questions to the same Gemini-powered chat API.

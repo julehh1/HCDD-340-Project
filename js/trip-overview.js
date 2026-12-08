@@ -56,3 +56,52 @@ for (let i = 0; i < filterButtons.length; i += 1) {
         emptyState.hidden = visibleTrips > 0;
     });
 }
+
+// --------------------------TRIP PLANNING CHOOSER--------------------------
+const planChoiceLayer = document.querySelector("#planChoiceLayer");
+const openPlanChoiceButtons = document.querySelectorAll("[data-open-plan-choice]");
+
+let planChoiceTrigger = null;
+
+const closePlanChoice = () => {
+    if (!planChoiceLayer || planChoiceLayer.hidden) {
+        return;
+    }
+
+    planChoiceLayer.hidden = true;
+    if (planChoiceTrigger) {
+        planChoiceTrigger.focus({ preventScroll: true });
+    }
+};
+
+openPlanChoiceButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+        planChoiceTrigger = button;
+        planChoiceLayer.hidden = false;
+        planChoiceLayer.querySelector(".plan-choice-option").focus();
+    });
+});
+
+planChoiceLayer.querySelectorAll("[data-close-plan-choice]").forEach((button) => {
+    button.addEventListener("click", closePlanChoice);
+});
+
+planChoiceLayer.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+        closePlanChoice();
+        return;
+    }
+
+    if (event.key === "Tab") {
+        const focusable = [...planChoiceLayer.querySelectorAll('a[href], button:not([disabled]):not([tabindex="-1"])')];
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+        }
+    }
+});
